@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- UroConsulta · © 2026 Javier Casas Nebra · SPDX-License-Identifier: AGPL-3.0-or-later · https://www.gnu.org/licenses/agpl-3.0.html -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Calculadoras, escalas y cuestionarios de urología para la consulta.">
-<meta name="theme-color" content="#2443a8">
+<meta name="theme-color" content="#1b3580">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -367,10 +368,136 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 4
 
 footer.page { padding-block: 8px 32px; color: var(--muted); font-size: 0.82rem; display: grid; gap: 6px; }
 footer.page strong { color: var(--ink); }
+footer.page a { color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .btn, .tab, .seg span { transition: background-color .15s, color .15s, border-color .15s; }
 }
+
+/* ===================== Rediseño «Clínica serena» (2026) ===================== */
+:root {
+  --r: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 18px rgba(16, 24, 40, 0.06);
+  --hdr1: #1b3580; --hdr2: #2f5fd0; --hdr-ink: #ffffff;
+  --k: #2f5fd0; --ks: #e7eefc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --shadow: 0 1px 2px rgba(0, 0, 0, 0.45); --hdr1: #10183a; --hdr2: #1d2f66; }
+}
+:root[data-theme="dark"] { --shadow: 0 1px 2px rgba(0, 0, 0, 0.45); --hdr1: #10183a; --hdr2: #1d2f66; }
+
+/* Familias de fichas: filo y etiqueta de color */
+.card[data-k="calc"] { --k: #2f5fd0; --ks: #e7eefc; }
+.card[data-k="class"] { --k: #6f42c1; --ks: #efe8fb; }
+.card[data-k="quest"] { --k: #0b7f8a; --ks: #e0f4f5; }
+.card[data-k="prog"] { --k: #d9480f; --ks: #fdece3; }
+.card[data-k="map"] { --k: #c2255c; --ks: #fbe6ee; }
+.card[data-k="fu"] { --k: #2b8a3e; --ks: #e3f4e6; }
+.card[data-k="ext"] { --k: #5c677d; --ks: #eceff3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card[data-k="calc"] { --k: #8aa4ff; --ks: #1b2547; }
+  :root:not([data-theme="light"]) .card[data-k="class"] { --k: #b197fc; --ks: #261d3d; }
+  :root:not([data-theme="light"]) .card[data-k="quest"] { --k: #4fd1d9; --ks: #102c2f; }
+  :root:not([data-theme="light"]) .card[data-k="prog"] { --k: #ffa36e; --ks: #33200f; }
+  :root:not([data-theme="light"]) .card[data-k="map"] { --k: #f783ac; --ks: #33141f; }
+  :root:not([data-theme="light"]) .card[data-k="fu"] { --k: #69db7c; --ks: #12291a; }
+  :root:not([data-theme="light"]) .card[data-k="ext"] { --k: #a5b0c2; --ks: #1d2330; }
+}
+:root[data-theme="dark"] .card[data-k="calc"] { --k: #8aa4ff; --ks: #1b2547; }
+:root[data-theme="dark"] .card[data-k="class"] { --k: #b197fc; --ks: #261d3d; }
+:root[data-theme="dark"] .card[data-k="quest"] { --k: #4fd1d9; --ks: #102c2f; }
+:root[data-theme="dark"] .card[data-k="prog"] { --k: #ffa36e; --ks: #33200f; }
+:root[data-theme="dark"] .card[data-k="map"] { --k: #f783ac; --ks: #33141f; }
+:root[data-theme="dark"] .card[data-k="fu"] { --k: #69db7c; --ks: #12291a; }
+:root[data-theme="dark"] .card[data-k="ext"] { --k: #a5b0c2; --ks: #1d2330; }
+
+body::before { background: var(--hdr1); }
+
+/* Cabecera en banda de color */
+.top { background: linear-gradient(115deg, var(--hdr1), var(--hdr2)); color: var(--hdr-ink); border-bottom: 0; box-shadow: 0 8px 24px rgba(20, 40, 110, 0.18); }
+.top .wrap { padding-block: 14px 0; gap: 12px; }
+.brand { align-items: center; }
+.brand h1 { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 1.55rem; }
+.brand h1 b { color: #b9ccff; }
+.brand .logo { width: 32px; height: 32px; flex: none; }
+.brand p { color: rgba(255, 255, 255, 0.72); }
+.search { position: relative; }
+.search .s-ico { position: absolute; left: 13px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: #6b7689; pointer-events: none; }
+.search input { height: 44px; padding-left: 40px; border: 0; border-radius: 999px; background: #fff; color: #121926; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.search input::placeholder { color: #7a8597; }
+.search input:focus { outline: none; box-shadow: 0 0 0 3px rgba(185, 204, 255, 0.6); }
+.search .btn { height: 44px; border-radius: 999px; padding: 0 16px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.38); color: #fff; }
+.search .btn:hover { background: rgba(255, 255, 255, 0.24); border-color: #fff; color: #fff; }
+.tabs { gap: 6px; margin: 0; padding: 2px 0 14px; }
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.9); font-size: 0.88rem; }
+.tab:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.tab svg { width: 16px; height: 16px; flex: none; }
+.tab .n { font: 500 0.7rem/1.5 var(--f-mono); padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); }
+.tab[aria-selected="true"] { background: #fff; color: var(--hdr1); border-color: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }
+.tab[aria-selected="true"] .n { background: #e7eefc; color: #1b3580; }
+body.searching .tab[aria-selected="true"] { background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.24); box-shadow: none; }
+body.searching .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, 0.18); color: inherit; }
+.top .tab:focus-visible, .top .btn:focus-visible { outline-color: #fff; }
+
+/* Índice «Ir a» */
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.jump-l { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.jump a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.8rem; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+.jump a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--k); flex: none; }
+.jump a:hover { border-color: var(--k); color: var(--k); }
+
+/* Aviso */
+.notice { border: 1px solid var(--line); border-left: 4px solid var(--hdr2); background: var(--surface); box-shadow: var(--shadow); }
+
+/* Fichas */
+.card { position: relative; border-radius: var(--r); box-shadow: var(--shadow); scroll-margin-top: calc(var(--hh, 0px) + 14px); }
+.card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--k); }
+.card-h { padding: 16px 18px 10px 20px; }
+.card-h h2 { font-size: 1.22rem; }
+.kind { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 2px 9px; border-radius: 999px; background: var(--ks); color: var(--k); font-size: 0.68rem; }
+.card-b { padding: 4px 18px 18px 20px; }
+.fu-b { padding: 0 18px 16px 20px; }
+.ref { padding: 11px 18px 13px 20px; background: var(--sunken); }
+.result { border-radius: 12px; background: linear-gradient(180deg, var(--ks), var(--sunken) 70%); border-color: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.metric-v { color: var(--ink); }
+.clip { margin: 0 18px 14px 20px; border-left-color: var(--k); background: var(--ks); }
+.clip-l { color: var(--k); }
+.btn { border-radius: 999px; padding: 6px 14px; }
+.btn:hover { border-color: var(--k); color: var(--k); }
+.btn.copy { background: var(--k); border-color: var(--k); color: #fff; }
+.btn.copy:hover { filter: brightness(1.08); color: #fff; }
+.btn.copy.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.copy, :root:not([data-theme="light"]) .btn.copy:hover, :root:not([data-theme="light"]) .btn.copy.done { color: #0d121a; } }
+:root[data-theme="dark"] .btn.copy, :root[data-theme="dark"] .btn.copy:hover, :root[data-theme="dark"] .btn.copy.done { color: #0d121a; }
+.field input, .field select { border-radius: 10px; }
+.seg label:first-of-type span { border-radius: 10px 0 0 10px; }
+.seg label:last-of-type span { border-radius: 0 10px 10px 0; }
+
+/* Volver arriba */
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 6; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--hdr2); color: #fff; box-shadow: 0 6px 18px rgba(20, 40, 110, 0.35); cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop svg { width: 22px; height: 22px; }
+@media print { .totop, .jump { display: none !important; } }
+@media (max-width: 599px) {
+  .brand h1 { font-size: 1.35rem; }
+  .tab { padding: 5px 10px; font-size: 0.82rem; gap: 5px; }
+  .tab svg { width: 14px; height: 14px; }
+  .card-h, .card-b { padding-left: 16px; padding-right: 14px; }
+  .search input, .search .btn { height: 40px; }
+}
+
+/* POP-Q: rango de cada punto */
+.pq-draw { display: grid; gap: 6px; padding: 0 18px 16px 20px; }
+.pq-draw .schema { max-width: 620px; margin-inline: auto; }
+.pq-draw .detail { max-width: 720px; margin-inline: auto; text-align: center; }
+.pq-r { font: 500 0.7rem var(--f-mono); color: var(--k); }
+.schema .track { stroke: var(--muted); stroke-width: 1; opacity: 0.55; }
+.schema .track.ant { stroke: var(--c-ant); } .schema .track.api { stroke: var(--c-api); } .schema .track.post { stroke: var(--c-post); }
+.schema .rng { font: 500 8.5px var(--f-mono); stroke: none; }
+.schema .lab { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.schema .tvl { stroke: var(--muted); stroke-width: 1; }
+.schema .axis { stroke: var(--line); }
+.schema .ttl { font: 600 9.5px var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -378,10 +505,11 @@ footer.page strong { color: var(--ink); }
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <h1>Uro<b>Consulta</b></h1>
+      <h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff" fill-opacity="0.16"/><path d="M16 5s8 8.6 8 14a8 8 0 0 1-16 0c0-5.4 8-14 8-14z" fill="#fff"/><path d="M12.6 15.2v4.3a3.4 3.4 0 0 0 6.8 0v-4.3" fill="none" stroke="#2f5fd0" stroke-width="2.2" stroke-linecap="round"/></svg><span>Uro<b>Consulta</b></span></h1>
       <p>Calculadoras y cuestionarios para la consulta de urología · © Javier Casas Nebra</p>
     </div>
     <div class="search">
+      <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
       <input id="q" type="search" placeholder="Buscar: IPSS, filtrado, PSA, Gleason…" autocomplete="off" aria-label="Buscar calculadora">
       <button class="btn" id="clear-all" type="button" title="Borra todos los datos para empezar con otro paciente">Vaciar datos</button>
     </div>
@@ -400,11 +528,13 @@ footer.page strong { color: var(--ink); }
     </nav>
   </div>
 </header>
+<button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <div class="wrap">
   <div class="notice" id="notice">
     <span><strong>Valores de ejemplo cargados.</strong> Sustitúyelos por los del paciente. Nada de lo que escribes se guarda ni sale de este dispositivo. Para empezar con otro paciente, pulsa «Vaciar datos» arriba.</span>
   </div>
+  <nav class="jump" id="jump" aria-label="Fichas de esta pestaña"></nav>
 
   <main id="main">
 
@@ -896,10 +1026,11 @@ footer.page strong { color: var(--ink); }
             </div>
           </fieldset>
           <div class="popq-grid" id="pq-grid"></div>
-          <p class="hint">Valores en cm respecto al himen en Valsalva máximo: negativo por encima del himen, positivo por debajo. Los botones − y + mueven 0,5 cm.</p>
+          <p class="hint">Valores en cm respecto al himen en Valsalva máximo: negativo por encima del himen, positivo por debajo. Los botones − y + mueven 0,5 cm sin salirse del rango posible de cada punto, que se indica en cada casilla.</p>
         </div>
         <div class="result" aria-live="polite" id="pq-out"></div>
       </div>
+      <div class="pq-draw" id="pq-draw"></div>
       <div class="ref">Bump et al., Am J Obstet Gynecol 1996. Estadio 0: Aa, Ba, Ap y Bp en −3 y C o D ≤ −(TVL − 2). I: punto más distal &lt; −1. II: entre −1 y +1. III: &gt; +1 y &lt; TVL − 2. IV: ≥ TVL − 2 (eversión completa). El esquema es orientativo y no está a escala anatómica. Para la imagen anatómica, la <a href="https://www.augs.org/education/pop-q/" target="_blank" rel="noopener">herramienta de AUGS</a>.</div>
     </article>
 
@@ -1036,6 +1167,29 @@ footer.page strong { color: var(--ink); }
     </article>
 
     <!-- ============ POTENZIANI ============ -->
+    <!-- ============ CRITERIOS DE NANTES ============ -->
+    <article class="card" id="c-nantes" data-tab="suelo" data-keys="nantes neuralgia pudendo pudenda atrapamiento dolor pelvico cronico perineal sedestacion bloqueo labat suelo pelvico">
+      <div class="card-h">
+        <div><span class="kind">Criterios</span><h2>Criterios de Nantes: neuralgia del pudendo en el dolor pélvico crónico</h2></div>
+        <button class="btn copy" type="button" data-copy="nantes">Copiar</button>
+      </div>
+      <div class="card-b">
+        <div class="inputs">
+          <p class="sub-h">Criterios esenciales <span>(deben cumplirse los 5)</span></p>
+          <div class="checks" id="nt-e"></div>
+          <div class="row"><label class="field"><span>5. Bloqueo anestésico diagnóstico del nervio pudendo</span><select id="nt-blq"><option value="">No realizado</option><option value="pos">Positivo: alivia el dolor</option><option value="neg">Negativo: no alivia el dolor</option></select></label></div>
+          <p class="sub-h">Criterios complementarios <span>(apoyan el diagnóstico)</span></p>
+          <div class="checks" id="nt-c"></div>
+          <p class="sub-h">Criterios de exclusión</p>
+          <div class="checks" id="nt-x"></div>
+          <p class="sub-h">Signos asociados <span>(no excluyen el diagnóstico)</span></p>
+          <div class="checks" id="nt-a"></div>
+        </div>
+        <div class="result" aria-live="polite" id="nt-out"></div>
+      </div>
+      <div class="ref">Labat JJ et al., Neurourol Urodyn 2008;27:306-10 (criterios de Nantes para la neuralgia del pudendo por atrapamiento). El diagnóstico exige los 5 criterios esenciales y ningún criterio de exclusión; los complementarios y los signos asociados lo apoyan. La neuralgia del pudendo es una de las causas de dolor pélvico crónico; descartar otras (síndrome de dolor vesical, prostatitis crónica, endometriosis, dolor miofascial).</div>
+    </article>
+
     <article class="card" id="c-pot" data-tab="suelo" data-keys="potenziani calidad de vida incontinencia mujer ci-io-qol impacto cuestionario aeu suelo pelvico">
       <div class="card-h">
         <div><span class="kind">Cuestionario</span><h2>Impacto de la incontinencia en la calidad de vida de la mujer</h2></div>
@@ -1314,7 +1468,7 @@ footer.page strong { color: var(--ink); }
     </article>
 
     <!-- ============ ICIQ-UI SF ============ -->
-    <article class="card" id="c-iciq" data-tab="funcional" data-keys="iciq iciq-ui sf incontinencia urinaria cuestionario escapes esfuerzo urgencia">
+    <article class="card" id="c-iciq" data-tab="funcional suelo" data-keys="iciq iciq-ui sf incontinencia urinaria cuestionario escapes esfuerzo urgencia">
       <div class="card-h">
         <div><span class="kind">Cuestionario</span><h2>ICIQ-UI SF: incontinencia urinaria</h2></div>
         <button class="btn copy" type="button" data-copy="iciq">Copiar</button>
@@ -1431,8 +1585,10 @@ footer.page strong { color: var(--ink); }
   <footer class="page">
     <span><strong>Herramienta de apoyo a la decisión.</strong> No sustituye el juicio clínico. Comprueba siempre los datos introducidos.</span>
     <span>Próximamente: CUETO, Martini (extensión extraprostática) y PBCG cuando sus coeficientes estén verificados; mientras tanto, enlaces oficiales al final de cada pestaña.</span>
-    <span>Versión 1.1 · octubre 2026</span>
-    <span>© 2026 Javier Casas Nebra. Todos los derechos reservados. Los cuestionarios, escalas y nomogramas pertenecen a sus autores y se citan en cada ficha.</span>
+    <span>Versión 1.2 · noviembre 2026</span>
+    <span>© 2026 Javier Casas Nebra. Software libre con licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a> o posterior (texto completo en el archivo LICENSE del repositorio): se puede usar, copiar, estudiar y modificar; quien lo distribuya, o publique una versión modificada en una web o servidor para que la usen otras personas, debe ofrecer su código fuente con esta misma licencia y conservar la autoría. Se ofrece sin ninguna garantía.</span>
+    <span>La licencia cubre el código de la aplicación. Los cuestionarios, escalas y nomogramas pertenecen a sus autores, se citan en cada ficha y conservan sus propias condiciones de uso.</span>
+    <span>Proyecto personal e independiente: no es un producto sanitario con marcado CE ni un producto oficial del Servizo Galego de Saúde (SERGAS) ni de ningún centro sanitario. No introduzcas datos que identifiquen al paciente.</span>
   </footer>
 </div>
 
@@ -1607,6 +1763,10 @@ UC.popq = function ({ Aa, Ba, C, D, Ap, Bp, gh, pb, tvl, uterus }) {
   if (Ba < Aa) warn.push('Ba suele ser ≥ Aa (es el punto más distal de la pared anterior).');
   if (Bp < Ap) warn.push('Bp suele ser ≥ Ap (es el punto más distal de la pared posterior).');
   if (C < -tvl) warn.push('C no puede ser más profundo que −TVL.');
+  if (C > tvl) warn.push('C no puede superar +TVL (eversión completa).');
+  if (Ba > tvl) warn.push('Ba no puede superar +TVL.');
+  if (Bp > tvl) warn.push('Bp no puede superar +TVL.');
+  if (uterus && (D < -tvl || D > tvl)) warn.push('D debe estar entre −TVL y +TVL.');
   if (uterus && D > C) warn.push('D suele ser más proximal (más negativo) que C.');
   const pts = [['Aa', Aa, 'anterior'], ['Ba', Ba, 'anterior'], ['C', C, 'apical'], ['Ap', Ap, 'posterior'], ['Bp', Bp, 'posterior']];
   if (uterus) pts.splice(3, 0, ['D', D, 'apical']);
@@ -3380,17 +3540,28 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     ['Ap', 'pared posterior a 3 cm del himen', true], ['Bp', 'pared posterior, punto más distal', true], ['D', 'fondo de saco posterior', true],
   ];
   const pqShow = (n, signed) => signed ? sgn(n) : fmt(n, n % 1 ? 1 : 0);
+  // Rango posible de cada punto (Bump 1996): Aa y Ap −3 a +3; Ba y Bp −3 a +TVL; C y D −TVL a +TVL.
+  function pqRange(k, tvl) {
+    const T = Number.isFinite(tvl) && tvl > 0 ? tvl : 9;
+    return { Aa: [-3, 3], Ap: [-3, 3], Ba: [-3, T], Bp: [-3, T], C: [-T, T], D: [-T, T], gh: [0, 15], pb: [0, 15], TVL: [0, 20] }[k];
+  }
+  function pqRangeTxt(k, tvl) {
+    if (k === 'gh' || k === 'pb' || k === 'TVL') return 'cm, sin signo';
+    const [lo, hi] = pqRange(k, tvl), f = v => sgn(v);
+    return k === 'Aa' || k === 'Ap' ? 'rango −3 a +3' : `rango ${f(lo)} a ${f(hi)}${k === 'Ba' || k === 'Bp' ? ' (+TVL)' : ' (±TVL)'}`;
+  }
   function buildPopq() {
     $('#pq-grid').innerHTML = PQ.map(([k, d, s]) =>
-      `<div class="pq" id="pqc-${k}"><span><b>${k}</b> <span id="pqd-${k}">${d}</span></span><div class="step">` +
+      `<div class="pq" id="pqc-${k}"><span><b>${k}</b> <span id="pqd-${k}">${d}</span></span><small class="pq-r" id="pqr-${k}"></small><div class="step">` +
       `<button type="button" data-k="${k}" data-d="-0.5" aria-label="Restar 0,5 a ${k}">−</button>` +
       `<input id="pq-${k}" inputmode="decimal" autocomplete="off" aria-label="${k}">` +
       `<button type="button" data-k="${k}" data-d="0.5" aria-label="Sumar 0,5 a ${k}">+</button></div></div>`).join('');
     $$('#pq-grid .step button').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.k, inp = $('#pq-' + k), signed = PQ.find(p => p[0] === k)[2];
       const x = UC.num(inp.value);
-      const nx = (Number.isFinite(x) ? x : (signed ? -3 : 0)) + Number(b.dataset.d);
-      inp.value = pqShow(signed ? nx : Math.max(0, nx), signed);
+      const [lo, hi] = pqRange(k, UC.num($('#pq-TVL').value));
+      const nx = Math.min(hi, Math.max(lo, (Number.isFinite(x) ? x : (signed ? -3 : 0)) + Number(b.dataset.d)));
+      inp.value = pqShow(nx, signed);
       updPopq();
     }));
   }
@@ -3406,37 +3577,48 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     return d;
   }
   function popqSvg(p, ut) {
-    const W = 340, H = 226, hx = 222, s = 11;
-    const X = val => Math.max(12, Math.min(W - 12, hx + val * s));
-    const y = { hA: 84, Aa: 80, Ba: 70, C: ut ? 98 : 110, D: 124, Bp: 152, Ap: 140, hP: 136 };
-    const ant = [[hx, y.hA], [X(p.Aa), y.Aa], [X(p.Ba), y.Ba], [X(p.C), y.C]];
-    const post = [[X(ut ? p.D : p.C), ut ? y.D : y.C], [X(p.Bp), y.Bp], [X(p.Ap), y.Ap], [hx, y.hP]];
-    let g = `<rect class="zone" x="${X(-1)}" y="22" width="${X(1) - X(-1)}" height="178"/>`;
-    for (let cm = -12; cm <= 10; cm += 2) {
-      const x = hx + cm * s; if (x < 12 || x > W - 12) continue;
-      g += `<line class="tick" x1="${x}" y1="202" x2="${x}" y2="207"/><text x="${x}" y="219" text-anchor="middle">${cm > 0 ? '+' + cm : cm < 0 ? '−' + Math.abs(cm) : '0'}</text>`;
+    // Esquema sagital: eje horizontal en cm respecto al himen (0). Cada punto lleva una barra fina con su rango posible.
+    const T = Number.isFinite(p.tvl) && p.tvl > 0 ? Math.min(Math.max(p.tvl, 6), 14) : 9;
+    const W = 400, H = 300, hx = 200, s = (W - 56) / (2 * (T + 1));
+    const X = v => Math.max(16, Math.min(W - 16, hx + v * s));
+    const y = { Aa: 74, Ba: 102, C: ut ? 136 : 150, D: 164, Bp: 198, Ap: 226 };
+    const yA = 60, yP = 240, axY = 268;
+    let g = `<rect class="zone" x="${X(-1)}" y="30" width="${X(1) - X(-1)}" height="${axY - 30}"/>`;
+    g += `<line class="axis" x1="16" y1="${axY}" x2="${W - 16}" y2="${axY}"/>`;
+    for (let cm = -Math.floor(T + 1); cm <= Math.floor(T + 1); cm++) {
+      const x = hx + cm * s; if (x < 16 || x > W - 16) continue;
+      g += `<line class="tick" x1="${x}" y1="${axY}" x2="${x}" y2="${axY + (cm % 2 ? 3 : 6)}"/>`;
+      if (cm % 2 === 0) g += `<text x="${x}" y="${axY + 17}" text-anchor="middle">${cm > 0 ? '+' + cm : cm < 0 ? '−' + Math.abs(cm) : '0'}</text>`;
     }
-    g += `<line class="hymen" x1="${hx}" y1="18" x2="${hx}" y2="204"/><text x="${hx}" y="14" text-anchor="middle">Himen</text>`;
-    g += `<text x="12" y="14">Interior (−)</text><text x="${W - 12}" y="14" text-anchor="end">Exterior (+)</text>`;
-    g += `<text class="organ" x="${hx - 120}" y="54">Vejiga</text><text class="organ" x="${hx - 150}" y="196">Recto</text>`;
-    g += `<text x="${X(1) + 3}" y="198">±1 cm</text>`;
-    const t = Number.isFinite(p.tvl) ? p.tvl : 9;
-    const gh = { Aa: -3, Ba: -3, C: -(t - 1), D: -t, Ap: -3, Bp: -3 };
-    const gAnt = [[hx, y.hA], [X(gh.Aa), y.Aa], [X(-(t - 1) * 0.6), y.Ba], [X(gh.C), y.C]];
-    const gPost = [[X(ut ? gh.D : gh.C), ut ? y.D : y.C], [X(-(t - 1) * 0.6), y.Bp], [X(gh.Ap), y.Ap], [hx, y.hP]];
+    g += `<line class="hymen" x1="${hx}" y1="26" x2="${hx}" y2="${axY}"/><text x="${hx}" y="20" text-anchor="middle" class="ttl">Himen</text>`;
+    g += `<text x="16" y="20" class="ttl">← Interior (−)</text><text x="${W - 16}" y="20" text-anchor="end" class="ttl">Exterior (+) →</text>`;
+    g += `<text class="organ" x="18" y="${yA - 14}">Vejiga</text><text class="organ" x="18" y="${yP + 6}">Recto</text>`;
+    // Barras de rango
+    const ranges = { Aa: [-3, 3, 'ant'], Ba: [-3, T, 'ant'], C: [-T, T, 'api'], D: [-T, T, 'api'], Bp: [-3, T, 'post'], Ap: [-3, 3, 'post'] };
+    Object.entries(ranges).forEach(([k, [lo, hi, cls]]) => {
+      if (k === 'D' && !ut) return;
+      const yy = y[k], x1 = X(lo), x2 = X(hi);
+      g += `<line class="track ${cls}" x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}"/><line class="track ${cls}" x1="${x1}" y1="${yy - 3}" x2="${x1}" y2="${yy + 3}"/><line class="track ${cls}" x1="${x2}" y1="${yy - 3}" x2="${x2}" y2="${yy + 3}"/>` +
+        `<text class="rng ${cls}" x="${x1 - 5}" y="${yy + 3}" text-anchor="end">${sgn(lo)}</text><text class="rng ${cls}" x="${x2 + 5}" y="${yy + 3}" text-anchor="start">${sgn(hi)}</text>`;
+    });
+    // Referencia sin prolapso
+    const gAnt = [[hx, yA], [X(-3), y.Aa], [X(-(T - 1) * 0.6), y.Ba], [X(-(T - 1)), y.C]];
+    const gPost = [[X(ut ? -T : -(T - 1)), ut ? y.D : y.C], [X(-(T - 1) * 0.6), y.Bp], [X(-3), y.Ap], [hx, yP]];
     g += `<path class="ghost" d="${smoothPath(gAnt)}"/><path class="ghost" d="${smoothPath(gPost)}"/>`;
-    if (ut) g += `<path class="ghost" d="${smoothPath([[X(gh.C), y.C], [X(gh.D), y.D]])}"/>`;
+    if (ut) g += `<path class="ghost" d="${smoothPath([[X(-(T - 1)), y.C], [X(-T), y.D]])}"/>`;
+    // Paredes del paciente
+    const ant = [[hx, yA], [X(p.Aa), y.Aa], [X(p.Ba), y.Ba], [X(p.C), y.C]];
+    const post = [[X(ut ? p.D : p.C), ut ? y.D : y.C], [X(p.Bp), y.Bp], [X(p.Ap), y.Ap], [hx, yP]];
     g += `<path class="wall ant" d="${smoothPath(ant)}"/>`;
     if (ut) g += `<path class="wall api" d="${smoothPath([[X(p.C), y.C], [X(p.D), y.D]])}"/>`;
     g += `<path class="wall post" d="${smoothPath(post)}"/>`;
-    const dot = (k, cls, yy, lx, ly, anchor) => `<circle class="${cls}" r="3.6" cx="${X(p[k]).toFixed(1)}" cy="${yy}"/><text class="lab ${cls}" x="${lx.toFixed(1)}" y="${ly}" text-anchor="${anchor}">${k === 'C' && !ut ? 'C (cúpula)' : k} ${sgn(p[k])}</text>`;
-    const close = (a, b) => Math.abs(X(p[a]) - X(p[b])) < 46;
-    g += dot('Aa', 'ant', y.Aa, X(p.Aa), y.Aa - 9, 'middle');
-    g += dot('Ba', 'ant', y.Ba, X(p.Ba), close('Aa', 'Ba') ? y.Ba - 22 : y.Ba - 9, 'middle');
-    g += dot('C', 'api', y.C, X(p.C) - 7, y.C + 4, 'end');
-    if (ut) g += dot('D', 'api', y.D, X(p.D) - 7, y.D + 4, 'end');
-    g += dot('Ap', 'post', y.Ap, X(p.Ap), y.Ap + 17, 'middle');
-    g += dot('Bp', 'post', y.Bp, X(p.Bp), close('Ap', 'Bp') ? y.Bp + 30 : y.Bp + 17, 'middle');
+    const dot = (k, cls) => `<circle class="${cls}" r="4" cx="${X(p[k]).toFixed(1)}" cy="${y[k]}"/><text class="lab ${cls}" x="${X(p[k]).toFixed(1)}" y="${y[k] - 8}" text-anchor="middle">${k === 'C' && !ut ? 'C (cúpula)' : k} ${sgn(p[k])}</text>`;
+    g += dot('Aa', 'ant') + dot('Ba', 'ant') + dot('C', 'api') + (ut ? dot('D', 'api') : '') + dot('Bp', 'post') + dot('Ap', 'post');
+    // Longitud vaginal total
+    const tv = Number.isFinite(p.tvl) ? p.tvl : null;
+    if (tv) g += `<line class="tvl" x1="${X(-tv)}" y1="${axY - 12}" x2="${hx}" y2="${axY - 12}"/><line class="tvl" x1="${X(-tv)}" y1="${axY - 16}" x2="${X(-tv)}" y2="${axY - 8}"/><text x="${(X(-tv) + hx) / 2}" y="${axY - 16}" text-anchor="middle">TVL ${fmt(tv, tv % 1 ? 1 : 0)} cm</text>`;
+    const ghpb = [Number.isFinite(p.gh) ? 'gh ' + fmt(p.gh, p.gh % 1 ? 1 : 0) : '', Number.isFinite(p.pb) ? 'pb ' + fmt(p.pb, p.pb % 1 ? 1 : 0) : ''].filter(Boolean).join(' · ');
+    if (ghpb) g += `<text x="${W - 16}" y="${axY - 12}" text-anchor="end">${ghpb} cm</text>`;
     return `<svg class="schema" viewBox="0 0 ${W} ${H}" role="img" aria-label="Esquema sagital del prolapso respecto al himen">${g}</svg>`;
   }
   const COMP = { anterior: 'compartimento anterior', apical: 'compartimento apical', posterior: 'compartimento posterior' };
@@ -3445,16 +3627,18 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     $('#pqc-D').classList.toggle('off', !ut);
     $('#pqd-C').textContent = ut ? 'cérvix' : 'cúpula vaginal';
     const g = k => UC.num($('#pq-' + k).value);
+    PQ.forEach(([k]) => { $('#pqr-' + k).textContent = pqRangeTxt(k, g('TVL')); });
     const p = { Aa: g('Aa'), Ba: g('Ba'), C: g('C'), D: ut ? g('D') : NaN, Ap: g('Ap'), Bp: g('Bp'), gh: g('gh'), pb: g('pb'), tvl: g('TVL') };
     const r = UC.popq({ ...p, uterus: ut });
     const out = $('#pq-out');
-    if (r.error) { out.innerHTML = `<p class="missing">${r.error}.</p>`; copyText.popq = ''; return; }
+    if (r.error) { out.innerHTML = `<p class="missing">${r.error}.</p>`; $('#pq-draw').innerHTML = ''; copyText.popq = ''; return; }
     const sev = r.stage <= 1 ? 'ok' : r.stage === 2 ? 'warn' : 'risk';
     let html = `<div class="metric"><span class="metric-l">Estadio POP-Q</span><span class="metric-v txt">Estadio ${r.roman}</span></div>` +
       chip(sev, `Más distal: ${r.lead.point} ${sgn(r.lead.value)} (${r.lead.compartment})`) +
       `<p class="detail">Anterior <b>${sgn(r.comp.anterior)}</b> · Apical <b>${sgn(r.comp.apical)}</b> · Posterior <b>${sgn(r.comp.posterior)}</b></p>`;
     if (r.warn.length) html += `<ul class="warnlist">${r.warn.map(w => `<li>${w}</li>`).join('')}</ul>`;
-    html += popqSvg({ ...p, D: ut ? p.D : p.C }, ut) + `<p class="detail">Línea gris discontinua: referencia sin prolapso.</p>`;
+    $('#pq-draw').innerHTML = popqSvg({ ...p, D: ut ? p.D : p.C }, ut) + `<p class="detail">Línea gris discontinua: referencia sin prolapso. Barras finas: recorrido posible de cada punto (Aa y Ap −3 a +3; Ba y Bp −3 a +TVL; C${ut ? ' y D' : ''} −TVL a +TVL).</p>`;
+    html += `<p class="detail">Esquema con los rangos de cada punto debajo de la ficha.</p>`;
     out.innerHTML = html;
     const gx = k => pqShow(p[k === 'TVL' ? 'tvl' : k], PQ.find(q => q[0] === k)[2]);
     copyText.popq = `POP-Q (${ut ? 'útero presente' : 'histerectomía'}): Aa ${gx('Aa')}, Ba ${gx('Ba')}, C ${gx('C')} | gh ${gx('gh')}, pb ${gx('pb')}, TVL ${gx('TVL')} | Ap ${gx('Ap')}, Bp ${gx('Bp')}${ut ? ', D ' + gx('D') : ''}. ` +
@@ -4613,11 +4797,80 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
   }
   lesionMap('mapp'); lesionMap('mapv');
 
+
+  /* ---------- Criterios de Nantes ---------- */
+  const NT = {
+    e: ['Dolor en el territorio del nervio pudendo: del ano al pene o al clítoris', 'Dolor predominantemente en sedestación', 'El dolor no despierta por la noche', 'Sin déficit sensitivo objetivo en la exploración'],
+    c: ['Dolor quemante, punzante, lancinante o con entumecimiento', 'Alodinia o hiperpatía', 'Sensación de cuerpo extraño rectal o vaginal', 'Empeora a lo largo del día', 'Predominantemente unilateral', 'Desencadenado por la defecación', 'Dolor a la presión de la espina ciática en el tacto', 'Hallazgos neurofisiológicos en varones o mujeres nulíparas'],
+    x: ['Dolor exclusivamente coccígeo, glúteo o hipogástrico', 'Prurito', 'Dolor exclusivamente paroxístico', 'Pruebas de imagen con hallazgos que expliquen el dolor'],
+    a: ['Dolor glúteo en sedestación', 'Dolor ciático referido', 'Dolor en la cara medial del muslo', 'Dolor suprapúbico', 'Polaquiuria o dolor con la vejiga llena', 'Dolor tras la eyaculación', 'Dispareunia o dolor tras el coito', 'Disfunción eréctil', 'Electrofisiología normal'],
+  };
+  function buildNantes() {
+    Object.entries(NT).forEach(([g, list]) => {
+      $('#nt-' + g).innerHTML = list.map((t, i) => `<label class="check"><input type="checkbox" id="nt-${g}${i}"><span>${g === 'e' ? (i + 1) + '. ' : ''}${t}</span></label>`).join('');
+    });
+  }
+  function updNantes() {
+    const sel = g => NT[g].filter((_, i) => $(`#nt-${g}${i}`).checked);
+    const e = sel('e'), c = sel('c'), x = sel('x'), a = sel('a'), blq = $('#nt-blq').value;
+    const ess = e.length + (blq === 'pos' ? 1 : 0);
+    let sev, label;
+    if (x.length) { sev = 'risk'; label = 'Hay criterios de exclusión: no compatible'; }
+    else if (ess === 5) { sev = 'ok'; label = 'Cumple los criterios de Nantes'; }
+    else if (blq === 'neg') { sev = 'risk'; label = 'Bloqueo negativo: no cumple'; }
+    else if (e.length === 4 && !blq) { sev = 'warn'; label = 'Cumple los 4 clínicos; falta el bloqueo del pudendo'; }
+    else { sev = 'warn'; label = `No cumple: ${ess} de 5 esenciales`; }
+    const faltan = NT.e.filter((_, i) => !$(`#nt-e${i}`).checked).map((t, i) => t.split(':')[0].toLowerCase());
+    $('#nt-out').innerHTML = metric('Criterios esenciales', ess, '/ 5') + chip(sev, label) +
+      metric('Complementarios', c.length, '/ 8', 'sm') +
+      `<p class="detail">Bloqueo del pudendo: <b>${blq === 'pos' ? 'positivo' : blq === 'neg' ? 'negativo' : 'no realizado'}</b>. Exclusión: <b>${x.length ? x.length : 'ninguno'}</b>. Signos asociados: <b>${a.length}</b>.</p>`;
+    const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+    const concl = x.length ? 'no compatible por criterios de exclusión' : ess === 5 ? 'compatible con neuralgia del pudendo por atrapamiento' : e.length === 4 && !blq ? 'cumple los 4 criterios clínicos esenciales; pendiente de bloqueo diagnóstico del pudendo' : 'no cumple los criterios esenciales';
+    copyText.nantes = `Criterios de Nantes (neuralgia del pudendo, Labat 2008): esenciales ${ess}/5` +
+      (e.length < 4 ? ` (no cumple: ${NT.e.filter((_, i) => !$(`#nt-e${i}`).checked).map(lc).join('; ')})` : '') +
+      `; bloqueo anestésico del pudendo ${blq === 'pos' ? 'positivo' : blq === 'neg' ? 'negativo' : 'no realizado'}` +
+      `; complementarios ${c.length}/8${c.length ? ' (' + c.map(lc).join('; ') + ')' : ''}` +
+      `; exclusión: ${x.length ? x.map(lc).join('; ') : 'ninguno'}` +
+      (a.length ? `; signos asociados: ${a.map(lc).join('; ')}` : '') + `. Conclusión: ${concl}.`;
+  }
+  buildNantes();
+  $('#c-nantes').addEventListener('change', updNantes);
+  $('#clear-all').addEventListener('click', () => { $$('#c-nantes input[type=checkbox]').forEach(i => { i.checked = false; }); $('#nt-blq').value = ''; updNantes(); });
+  updNantes();
+
   /* ---------- Pestañas y búsqueda ---------- */
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  /* ---------- Rediseño: familias de fichas, iconos y recuento de pestañas ---------- */
+  const KIND = { calculadora: 'calc', formula: 'calc', nomograma: 'calc', utilidad: 'calc', indice: 'calc', clasificacion: 'class', puntuacion: 'class', escala: 'class', criterios: 'class', cuestionario: 'quest', pronostico: 'prog', mapa: 'map', seguimiento: 'fu', externas: 'ext' };
+  $$('.card').forEach(c => { const k = c.querySelector('.kind'); if (k) c.dataset.k = KIND[norm(k.textContent).split(/[ ·]/)[0]] || 'calc'; });
+  const ICO = {
+    prostata: '<path d="M12 4c4 0 7 3.2 7 7.6S15.6 20 12 20s-7-4-7-8.4S8 4 12 4z"/><path d="M12 8v12"/>',
+    onco: '<path d="M12 3a3.5 3.5 0 0 1 3.5 3.5c0 2.6-3.5 6-3.5 6s-3.5-3.4-3.5-6A3.5 3.5 0 0 1 12 3z"/><path d="M10.2 11.8 6.5 20M13.8 11.8l3.7 8.2"/>',
+    vejiga: '<path d="M12 3.5s6 6.3 6 10.3a6 6 0 0 1-12 0c0-4 6-10.3 6-10.3z"/>',
+    rinon: '<path d="M14.5 4C11 4 7.5 7.2 7.5 12s3.3 8 7 8c2.4 0 4-1.8 4-3.8 0-1.8-2-2.4-2-4.2s2-2.3 2-4.2C18.5 5.8 17 4 14.5 4z"/><path d="M7.5 12H4"/>',
+    seguimiento: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
+    funcional: '<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4.2-4.2"/>',
+    andrologia: '<circle cx="10" cy="14" r="5"/><path d="M13.6 10.4 20 4M15 4h5v5"/>',
+    suelo: '<path d="M4 6.5c2 7.5 5 11 8 11s6-3.5 8-11"/><path d="M8.5 20.5h7"/>',
+    comorbilidad: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1.2-2 1.6 4 1.2-2h2"/>',
+    renal: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 9l4 6"/>',
+    utilidades: '<path d="M4 8.5h14l-3.2-3.2M20 15.5H6l3.2 3.2"/>',
+  };
+  $$('.tab').forEach(t => {
+    const n = $$('.card').filter(c => c.dataset.tab.split(' ').includes(t.dataset.tab)).length;
+    const ico = ICO[t.dataset.tab] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[t.dataset.tab]}</svg>` : '';
+    t.innerHTML = `${ico}<span>${t.textContent}</span><span class="n" aria-label="${n} fichas">${n}</span>`;
+  });
+  // Altura de la cabecera fija (para que los saltos no queden tapados) y botón «Volver arriba».
+  const setHH = () => { const t = $('.top'); document.documentElement.style.setProperty('--hh', (getComputedStyle(t).position === 'sticky' ? t.offsetHeight : 0) + 'px'); };
+  setHH(); window.addEventListener('resize', setHH);
+  const toTop = $('#totop');
+  window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 700), { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
   const ORDER = ['c-rpcrc', 'c-vol', 'c-mapp', 'c-riesgo', 'c-psadt', 'c-brig', 'c-capras', 'c-bcr', 'c-lk-prostata', 'c-ctcae', 'c-inter',
     'c-lk-vejiga', 'c-mapv', 'c-nmibc', 'c-eortc', 'c-bcgu', 'c-renalns', 'c-padua', 'c-leib', 'c-imdc',
-    'c-ipss', 'c-oabq', 'c-iciq', 'c-bpic', 'c-uds', 'c-noct', 'c-shim', 'c-ehs', 'c-iief', 'c-ft', 'c-popq', 'c-pot', 'c-lk-suelo',
+    'c-ipss', 'c-oabq', 'c-iciq', 'c-bpic', 'c-uds', 'c-noct', 'c-shim', 'c-ehs', 'c-iief', 'c-ft', 'c-popq', 'c-pot', 'c-nantes', 'c-lk-suelo',
     'c-fu-prostata', 'c-fu-nmibc', 'c-fu-mibc', 'c-fu-utuc', 'c-fu-rinon', 'c-fu-testiculo', 'c-fu-pene', 'c-fu-uretra',
     'c-ps', 'c-g8', 'c-cci', 'c-renal', 'c-sc', 'c-conv'];
   ORDER.forEach(id => { const el = $('#' + id); if (el) $('#main').insertBefore(el, $('#empty')); });
@@ -4631,11 +4884,24 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === tab)));
     let shown = 0;
     $$('.card').forEach(c => {
-      const on = q ? norm(c.dataset.keys + ' ' + c.querySelector('h2').textContent).includes(q) : c.dataset.tab === tab;
+      const on = q ? norm(c.dataset.keys + ' ' + c.querySelector('h2').textContent).includes(q) : c.dataset.tab.split(' ').includes(tab);
       c.hidden = !on; if (on) shown++;
     });
     $('#empty').hidden = shown > 0;
+    const jump = $('#jump');
+    if (q) { jump.hidden = true; return; }
+    const vis = $$('.card').filter(c => !c.hidden);
+    jump.hidden = vis.length < 3;
+    jump.innerHTML = '<span class="jump-l">Ir a</span>' + vis.map(c => {
+      const t = c.querySelector('h2').textContent.split(':')[0].trim();
+      return `<a href="#${c.id}" data-k="${c.dataset.k || ''}" style="--k:${getComputedStyle(c).getPropertyValue('--k')}">${esc(t.length > 42 ? t.slice(0, 40) + '…' : t)}</a>`;
+    }).join('');
   }
+  $('#jump').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    const c = $(a.getAttribute('href')); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $$('.tab').forEach(t => t.addEventListener('click', () => {
     tab = t.dataset.tab; $('#q').value = '';
     try { localStorage.setItem('uc-tab', tab); } catch (e) {}
