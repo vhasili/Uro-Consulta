@@ -473,6 +473,17 @@ body.searching .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, 0
 .seg label:first-of-type span { border-radius: 10px 0 0 10px; }
 .seg label:last-of-type span { border-radius: 0 10px 10px 0; }
 
+/* Cuestionarios: cada botón lleva el texto de la respuesta, no solo el número */
+.seg.sego { gap: 6px; }
+.seg.sego label { flex: 1 1 120px; min-width: 0; }
+.seg.sego span, .seg.sego label:first-of-type span, .seg.sego label:last-of-type span { height: auto; min-height: 44px; margin-left: 0; border-radius: 10px; justify-content: flex-start; gap: 8px; padding: 6px 10px; white-space: normal; text-align: left; line-height: 1.25; font-weight: 400; font-size: 0.84rem; }
+.seg.sego b { flex: none; min-width: 1.3em; font-family: var(--f-mono); font-weight: 600; }
+.seg.sego i { font-style: normal; }
+.seg.sego + .hint { display: none; }
+/* Texto de los mapas: tabla alineada en letra de ancho fijo */
+.clip-t { white-space: pre-wrap; }
+.clip-t[data-clip="mapp"], .clip-t[data-clip="mapv"] { font-family: var(--f-mono); font-size: 0.76rem; line-height: 1.45; }
+
 /* Volver arriba */
 .totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 6; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--hdr2); color: #fff; box-shadow: 0 6px 18px rgba(20, 40, 110, 0.35); cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
 .totop.show { opacity: 1; transform: none; pointer-events: auto; }
@@ -564,7 +575,7 @@ body.ov-open { overflow: hidden; }
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff" fill-opacity="0.16"/><path d="M16 5s8 8.6 8 14a8 8 0 0 1-16 0c0-5.4 8-14 8-14z" fill="#fff"/><path d="M12.6 15.2v4.3a3.4 3.4 0 0 0 6.8 0v-4.3" fill="none" stroke="#2f5fd0" stroke-width="2.2" stroke-linecap="round"/></svg><span>Uro<b>Consulta</b></span></h1>
+      <h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff" fill-opacity="0.16"/><g transform="translate(3.65 2.48) scale(0.26)"><path d="M50 10C30 9 17 27 17 50C17 74 31 91 51 90C64 89 70 80 66 70C63 63 57 59 57 50C57 41 63 37 66 30C70 20 64 11 50 10Z" fill="#fff"/><path d="M57 50L43 38M57 50L37 51M57 50L44 63" fill="none" stroke="#2f5fd0" stroke-width="6.5" stroke-linecap="round"/><path d="M57 52C71 55 77 63 77 76L77 95" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g></svg><span>Uro<b>Consulta</b></span></h1>
       <p>Calculadoras y cuestionarios para la consulta de urología · © Javier Casas Nebra</p>
     </div>
     <div class="search">
@@ -658,7 +669,7 @@ body.ov-open { overflow: hidden; }
         </div>
         <div class="result" aria-live="polite" id="r-out"></div>
       </div>
-      <div class="ref"><b>EAU</b>: bajo exige PSA &lt; 10, ISUP 1 y cT1–T2a; intermedio, PSA 10–20, ISUP 2–3 o cT2b; alto, PSA &gt; 20, ISUP 4–5 o cT2c; localmente avanzado, cT3–4 o cN+. <b>NCCN</b> (tabla adaptada de la v2.2020): factores intermedios cT2b–T2c, ISUP 2–3 o PSA 10–20; favorable = 1 factor, ISUP 1–2 y &lt; 50 % de cilindros positivos; desfavorable = 2–3 factores, ISUP 3 o ≥ 50 % de cilindros; alto = cT3a, ISUP 4–5 o PSA &gt; 20; muy alto = cT3b–T4, patrón primario 5, 2–3 factores de alto riesgo o &gt; 4 cilindros ISUP 4–5; muy bajo = cT1c, ISUP 1, PSA &lt; 10, &lt; 3 cilindros, ≤ 50 % por cilindro y densidad &lt; 0,15. <b>D'Amico</b> (JAMA 1998): bajo, PSA ≤ 10, Gleason ≤ 6 y cT1–T2a; intermedio, PSA &gt; 10–20, Gleason 7 o cT2b; alto, PSA &gt; 20, Gleason ≥ 8 o ≥ cT2c. Comprueba la versión vigente de la guía NCCN.</div>
+      <div class="ref"><b>EAU</b>: bajo exige PSA &lt; 10, ISUP 1 y cT1–T2a; intermedio, PSA 10–20, ISUP 2–3 o cT2b; alto, PSA &gt; 20, ISUP 4–5 o cT2c; localmente avanzado, cT3–4 o cN+. <b>NCCN</b> (versión vigente; criterios adaptados): factores intermedios cT2b–T2c, ISUP 2–3 o PSA 10–20; favorable = 1 factor, ISUP 1–2 y &lt; 50 % de cilindros positivos; desfavorable = 2–3 factores, ISUP 3 o ≥ 50 % de cilindros; alto = cT3a, ISUP 4–5 o PSA &gt; 20; muy alto = cT3b–T4, patrón primario 5, 2–3 factores de alto riesgo o &gt; 4 cilindros ISUP 4–5; muy bajo = cT1c, ISUP 1, PSA &lt; 10, &lt; 3 cilindros, ≤ 50 % por cilindro y densidad &lt; 0,15 (según JNCCN, la versión 5.2026 suprime el grupo de muy bajo riesgo: compruébalo en nccn.org). <b>D'Amico</b> (JAMA 1998): bajo, PSA ≤ 10, Gleason ≤ 6 y cT1–T2a; intermedio, PSA &gt; 10–20, Gleason 7 o cT2b; alto, PSA &gt; 20, Gleason ≥ 8 o ≥ cT2c. Comprueba la versión vigente de la guía NCCN.</div>
     </article>
 
     <!-- ============ PRÓSTATA: VOLUMEN ============ -->
@@ -959,9 +970,6 @@ body.ov-open { overflow: hidden; }
       </div>
       <div class="card-b">
         <div class="inputs" id="ipss-qs">
-          <div class="legend-grid">
-            <span><b>0</b> Ninguna</span><span><b>1</b> Menos de 1 vez de cada 5</span><span><b>2</b> Menos de la mitad de las veces</span><span><b>3</b> Aproximadamente la mitad de las veces</span><span><b>4</b> Más de la mitad de las veces</span><span><b>5</b> Casi siempre</span><span>Nicturia: 0 ninguna a 5 cinco veces o más</span>
-          </div>
         </div>
         <div class="result" aria-live="polite" id="ipss-out"></div>
       </div>
@@ -1330,7 +1338,7 @@ body.ov-open { overflow: hidden; }
         </div>
         <div class="result" aria-live="polite" id="frax-out"></div>
       </div>
-      <div class="ref"><b>Deprivación androgénica</b>: el hipogonadismo cuenta como «osteoporosis secundaria» en FRAX, pero esa casilla solo modifica el resultado cuando no se introduce la DMO; con densitometría FRAX puede infraestimar la pérdida ósea de la ADT. Las guías de la EAU recomiendan valorar el riesgo de fractura (FRAX y densitometría) al iniciar una ADT de larga duración, y ejercicio, calcio y vitamina D en todos. <b>Glucocorticoides</b> (Kanis JA et al., Osteoporos Int 2011;22:809-16): la casilla de corticoides de FRAX supone una dosis media; con dosis baja se multiplica la fractura mayor por 0,80 y la de cadera por 0,65, y con dosis alta por 1,15 y 1,20. <b>Columna lumbar</b> (Leslie WD et al., Osteoporos Int 2011;22:839-47): la fractura mayor sube o baja un 10 % por cada punto entero en que el T-score lumbar sea menor o mayor que el del cuello femoral. <b>Umbrales</b>: se muestran los de la NOF/BHOF que usa la NCCN en la ADT (fractura mayor ≥ 20 % o cadera ≥ 3 %); en España la SEIOMM propone los suyos: consulta la guía vigente. Esta ficha no calcula FRAX, solo ajusta e interpreta su resultado.</div>
+      <div class="ref"><b>Deprivación androgénica</b>: el hipogonadismo cuenta como «osteoporosis secundaria» en FRAX, pero esa casilla solo modifica el resultado cuando no se introduce la DMO; con densitometría FRAX puede infraestimar la pérdida ósea de la ADT. Las guías de la EAU recomiendan valorar el riesgo de fractura (FRAX y densitometría) al iniciar una ADT de larga duración, y ejercicio, calcio y vitamina D en todos. <b>Glucocorticoides</b> (Kanis JA et al., Osteoporos Int 2011;22:809-16): la casilla de corticoides de FRAX supone una dosis media; con dosis baja se multiplica la fractura mayor por 0,80 y la de cadera por 0,65, y con dosis alta por 1,15 y 1,20. <b>Columna lumbar</b> (Leslie WD et al., Osteoporos Int 2011;22:839-47): la fractura mayor sube o baja un 10 % por cada punto entero en que el T-score lumbar sea menor o mayor que el del cuello femoral. <b>Umbrales SEIOMM</b> (recomendaciones SEIOMM-SEMERGEN-semFYC-SEMG para atención primaria; Carbonell-Abella C et al., Aten Primaria 2026;58(5):103476): alto riesgo y umbral de tratamiento si FRAX de cadera ≥ 3 % o de fractura mayor ≥ 10 % sin DMO (≥ 7,5 % con DMO). Se aplican aquí al valor ajustado, aunque se definieron sobre el FRAX sin ajustar. Debajo se indica también el umbral de la NOF/BHOF que usa la NCCN en la ADT (fractura mayor ≥ 20 % o cadera ≥ 3 %). <b>FRAXplus</b> (fraxplus.org, desde 2023): la versión ampliada de FRAX ya aplica estos ajustes (dosis de glucocorticoides y discordancia lumbar, además de TBS y otros); si el resultado procede de FRAXplus con esos datos, no lo ajustes otra vez aquí. Esta ficha no calcula FRAX, solo ajusta e interpreta su resultado.</div>
     </article>
 
     <!-- ============ CHARLSON ============ -->
@@ -1376,7 +1384,7 @@ body.ov-open { overflow: hidden; }
         </div>
         <div class="result" aria-live="polite" id="lb-out"></div>
       </div>
-      <div class="ref">Leibovich et al., Cancer 2003;97:1663-71. Para carcinoma renal de células claras pT1–4 N0/N+ M0 tras nefrectomía radical o parcial. pT1a 0, pT1b 2, pT2 3, pT3–4 4 puntos; pN+ 2; tamaño ≥ 10 cm 1; grado 3 1, grado 4 3; necrosis 1. Riesgo bajo 0–2, intermedio 3–5, alto ≥ 6. Es el modelo que recomienda la guía EAU 2026 (tabla 6.3) para estratificar el seguimiento; en no células claras usa UISS (o VENUSS en papilar).</div>
+      <div class="ref">Leibovich et al., Cancer 2003;97:1663-71. Para carcinoma renal de células claras pT1–4 N0/N+ M0 tras nefrectomía radical o parcial. pT1a 0, pT1b 2, pT2 3, pT3–4 4 puntos; pN+ 2; tamaño ≥ 10 cm 1; grado 3 1, grado 4 3; necrosis 1. Riesgo bajo 0–2, intermedio 3–5, alto ≥ 6. La guía EAU 2026 recomienda este modelo de 2003 para estratificar el seguimiento del carcinoma de células claras; en no células claras usa UISS (o VENUSS en papilar). Existe una actualización con modelos propios para células claras, papilar y cromófobo (supervivencia libre de progresión y, en células claras y papilar, cáncer-específica), que esta ficha no calcula: Leibovich BC, Lohse CM, Cheville JC, et al. Predicting oncologic outcomes in renal cell carcinoma after surgery. Eur Urol. 2018;73(5):772-80.</div>
     </article>
 
     <article class="card" id="c-imdc" data-tab="rinon" data-keys="imdc heng carcinoma renal metastasico pronostico rinon calcio corregido karnofsky">
@@ -1729,7 +1737,7 @@ body.ov-open { overflow: hidden; }
   <footer class="page">
     <span><strong>Herramienta de apoyo a la decisión.</strong> No sustituye el juicio clínico. Comprueba siempre los datos introducidos.</span>
     <span>Próximamente: CUETO, Martini (extensión extraprostática) y PBCG cuando sus coeficientes estén verificados; mientras tanto, enlaces oficiales al final de cada pestaña.</span>
-    <span>Versión 1.3 · noviembre 2026</span>
+    <span>Versión 1.4 · noviembre 2026</span>
     <span>© 2026 Javier Casas Nebra. Software libre con licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a> o posterior (texto completo en el archivo LICENSE del repositorio): se puede usar, copiar, estudiar y modificar; quien lo distribuya, o publique una versión modificada en una web o servidor para que la usen otras personas, debe ofrecer su código fuente con esta misma licencia y conservar la autoría. Se ofrece sin ninguna garantía.</span>
     <span>La licencia cubre el código de la aplicación. Los cuestionarios, escalas y nomogramas pertenecen a sus autores, se citan en cada ficha y conservan sus propias condiciones de uso.</span>
     <span>Proyecto personal e independiente: no es un producto sanitario con marcado CE ni un producto oficial del Servizo Galego de Saúde (SERGAS) ni de ningún centro sanitario. No introduzcas datos que identifiquen al paciente.</span>
@@ -3554,17 +3562,18 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     ['Nicturia', 'Durante el último mes, ¿cuántas veces ha tenido que levantarse a orinar durante la noche, desde que se ha acostado hasta levantarse por la mañana?'],
   ];
   const QOL = ['Encantado', 'Muy satisfecho', 'Más bien satisfecho', 'Tan satisfecho como insatisfecho', 'Más bien insatisfecho', 'Muy insatisfecho', 'Fatal'];
-  function segHtml(name, n, labels) {
-    let s = `<div class="seg">`;
-    for (let k = 0; k < n; k++) s += `<label title="${esc(labels ? labels[k] : '')}"><input type="radio" name="${name}" id="${name}-${k}" value="${k}"><span>${k}</span></label>`;
-    return s + `</div>`;
+  // Botones de respuesta: número y texto de la opción. Las escalas numéricas (0–10) o sin texto se quedan con botones compactos.
+  function optsSeg(name, opts) {
+    const num = opts.length > 8 || opts.every(([v, l]) => !l || String(l) === String(v));
+    return `<div class="seg${num ? (opts.length > 8 ? ' dense' : '') : ' sego'}">${opts.map(([v, l]) => `<label title="${esc(l || '')}"><input type="radio" name="${name}" id="${name}-${v}" value="${v}"><span>${num ? v : `<b>${v}</b>${l && String(l) !== String(v) ? `<i>${esc(l)}</i>` : ''}`}</span></label>`).join('')}</div>`;
   }
+  const segHtml = (name, n, labels) => optsSeg(name, Array.from({ length: n }, (_, k) => [k, labels ? labels[k] : '']));
   function buildIpss() {
     const box = $('#ipss-qs');
     IPSS_Q.forEach((q, i) => {
       const d = document.createElement('fieldset');
       d.className = 'q';
-      const lbl = i === 6 ? ['Ninguna', '1 vez', '2 veces', '3 veces', '4 veces', '5 o más'] : ['Ninguna', 'Menos de 1 vez de cada 5', 'Menos de la mitad', 'Aproximadamente la mitad', 'Más de la mitad', 'Casi siempre'];
+      const lbl = i === 6 ? ['Ninguna', '1 vez', '2 veces', '3 veces', '4 veces', '5 o más'] : ['Ninguna', 'Menos de 1 vez de cada 5', 'Menos de la mitad de las veces', 'Aproximadamente la mitad de las veces', 'Más de la mitad de las veces', 'Casi siempre'];
       d.innerHTML = `<legend class="sr">${i + 1}. ${q[0]}</legend><p><em>${i + 1}. ${q[0]}.</em> ${q[1]}${i === 6 ? ' <span class="hint">(0 a 5 o más veces)</span>' : ''}</p>${segHtml('ip' + (i + 1), 6, lbl)}`;
       box.appendChild(d);
     });
@@ -3616,7 +3625,8 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     const r = UC.g8(vals);
     out.innerHTML = metric('G8', fmt(r.total, r.total % 1 ? 1 : 0), '/ 17') +
       (r.abnormal ? chip('warn', '≤ 14: valoración geriátrica integral') : chip('ok', '> 14: perfil apto'));
-    copyText.g8 = `G8: ${fmt(r.total, r.total % 1 ? 1 : 0)}/17 (${r.abnormal ? '≤ 14: indicada valoración geriátrica integral' : '> 14: sin indicación de valoración geriátrica'}).`;
+    const G8S = ['ingesta', 'pérdida de peso', 'movilidad', 'problemas neuropsicológicos', 'IMC', 'más de 3 fármacos', 'autopercepción de la salud', 'edad'];
+    copyText.g8 = `G8: ${fmt(r.total, r.total % 1 ? 1 : 0)}/17 (${r.abnormal ? '≤ 14: indicada valoración geriátrica integral' : '> 14: sin indicación de valoración geriátrica'}). Ítems: ${G8S.map((n, i) => `${n} ${fmt(vals[i], vals[i] % 1 ? 1 : 0)}`).join('; ')}.`;
   }
 
   /* ---------- Conversor ---------- */
@@ -3811,8 +3821,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
   ];
   // Constructor genérico de preguntas con botones numerados y etiqueta de la respuesta elegida.
   function qHtml(name, num, title, text, opts) {
-    const dense = opts.length > 8 ? ' dense' : '';
-    const seg = `<div class="seg${dense}">${opts.map(([val, lbl]) => `<label title="${esc(lbl)}"><input type="radio" name="${name}" id="${name}-${val}" value="${val}"><span>${val}</span></label>`).join('')}</div>`;
+    const seg = optsSeg(name, opts);
     return `<fieldset class="q"><legend class="sr">${num}. ${title}</legend><p><em>${num}. ${title}.</em> ${text}</p>${seg}<p class="hint" id="${name}-l"></p></fieldset>`;
   }
   function qRead(name, opts) {
@@ -3985,7 +3994,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
   const ICIQ_W = ['Nunca', 'Antes de llegar al servicio', 'Al toser o estornudar', 'Mientras duerme', 'Al realizar esfuerzos físicos/ejercicio', 'Cuando termina de orinar y ya se ha vestido', 'Sin motivo evidente', 'De forma continua'];
   function buildIciq() {
     const box = $('#iciq-qs');
-    const seg = (name, vals) => `<div class="seg${vals.length > 8 ? ' dense' : ''}">${vals.map(([val, lbl]) => `<label title="${esc(lbl)}"><input type="radio" name="${name}" id="${name}-${val}" value="${val}"><span>${val}</span></label>`).join('')}</div>`;
+    const seg = optsSeg;
     const qs = [
       ['ic1', '1. Frecuencia.', '¿Con qué frecuencia pierde orina? (marque sólo una respuesta)', ICIQ_F.map((l, i) => [i, l])],
       ['ic2', '2. Cantidad.', 'Indique su opinión acerca de la cantidad de orina que usted cree que se le escapa, es decir, la cantidad de orina que pierde habitualmente (tanto si lleva protección como si no).', ICIQ_A],
@@ -4427,7 +4436,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     const r = UC.iief15(ans);
     out.innerHTML = metric('Función eréctil', r.ef, '/ 30') + chip(r.sev, r.efLabel) +
       `<p class="detail">${r.domains.slice(1).map(d => `${d.name} <b>${d.score}</b>/${d.max}`).join(' · ')}</p>`;
-    copyText.iief = `IIEF-15: función eréctil ${r.ef}/30 (${r.efLabel.toLowerCase()}); ${r.domains.slice(1).map(d => `${d.name.toLowerCase()} ${d.score}/${d.max}`).join('; ')}.`;
+    copyText.iief = `IIEF-15: función eréctil ${r.ef}/30 (${r.efLabel.toLowerCase()}); ${r.domains.slice(1).map(d => `${d.name.toLowerCase()} ${d.score}/${d.max}`).join('; ')}. Ítems: ${ans.map((x, i) => `${i + 1}. ${IIEF_Q[i][0].toLowerCase()} ${x}`).join('; ')}.`;
   }
 
   /* ---------- OAB-q SF ---------- */
@@ -4450,6 +4459,8 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     if (r.hrql !== undefined) { html += metric('Calidad de vida', fmt(r.hrql, 0), '/ 100') + `<p class="detail">Más alto es mejor · suma ${r.hrqlRaw}/78</p>`; txt.push(`calidad de vida ${fmt(r.hrql, 0)}/100 (suma ${r.hrqlRaw})`); }
     else html += metric('Calidad de vida respondida', `${dh}/13`, '', 'sm');
     out.innerHTML = html;
+    if (ds === 6) txt.push(`ítems de síntomas (1–6) ${s.join(', ')}`);
+    if (dh === 13) txt.push(`ítems de calidad de vida (1–13) ${h.join(', ')}`);
     copyText.oabq = txt.length ? `OAB-q SF: ${txt.join('; ')}.` : '';
   }
 
@@ -4463,7 +4474,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     if (done < 14) { out.innerHTML = metric('Respondidas', `${done}/14`, '', 'sm') + missing(`${14 - done} pregunta${14 - done > 1 ? 's' : ''}`); copyText.pot = ''; return; }
     const r = UC.potenziani(ans);
     out.innerHTML = metric('Puntuación', r.total, '/ 28') + chip(r.sev, r.label);
-    copyText.pot = `Impacto de la incontinencia en la calidad de vida (Potenziani-14): ${r.total}/28, ${r.label.toLowerCase()}.`;
+    copyText.pot = `Impacto de la incontinencia en la calidad de vida (Potenziani-14): ${r.total}/28, ${r.label.toLowerCase()}. Ítems (1–14): ${ans.join(', ')}.`;
   }
 
   /* ---------- Briganti ---------- */
@@ -4785,8 +4796,30 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
   const isMus = () => $('#mapp-mod').value === 'mus';
   const plural = n => `${n} ${n === 1 ? 'lesión' : 'lesiones'}`;
 
+  // Tabla en texto plano para historias clínicas que solo admiten texto (número = lesión, · = libre).
+  const cellOf = (les, k) => { const n = les.filter(l => l.z.includes(k)).map(l => l.n); return n.length ? n.join(',') : '·'; };
+  const padR = (t, n) => t + ' '.repeat(Math.max(1, n - t.length));
+  function prostTable(les) {
+    const has = new Set($$('#c-mapp [data-z]').map(e => e.dataset.z));
+    const SEC = [['AFS', 'afs'], ['TZa', 'tza'], ['TZp', 'tzp'], ['CZ', 'cz'], ['PZa', 'pza'], ['PZpl', 'pzpl'], ['PZpm', 'pzpm']];
+    const L = ['b', 'm', 'a'], out = [
+      'Mapa de sectores PI-RADS v2.1 (D/I = derecha/izquierda del paciente; número = lesión; · = libre; – = no existe en ese nivel):',
+      padR('', 8) + ['BASE', 'MEDIO', 'ÁPEX'].map(t => padR(t, 12)).join('').trimEnd(),
+      padR('', 8) + L.map(() => 'D     I     ').join('').trimEnd()];
+    SEC.forEach(([lab, sec]) => out.push((padR(lab, 8) + L.map(l => ['d', 'i'].map(sd => { const k = `${l}-${sec}-${sd}`; return padR(has.has(k) ? cellOf(les, k) : '–', 6); }).join('')).join('')).trimEnd()));
+    out.push(`Vesículas seminales: D ${cellOf(les, 'vs-d')}  I ${cellOf(les, 'vs-i')}   Esfínter externo: ${cellOf(les, 'esf')}`);
+    out.push('AFS estroma fibromuscular anterior; TZa/TZp zona transicional anterior/posterior; CZ zona central; PZa/PZpl/PZpm zona periférica anterior/posterolateral/posteromedial.');
+    return out.join('\n');
+  }
+  function bladTable(les) {
+    const Z = [['Cúpula', 'cupula'], ['Pared anterior', 'ant'], ['Pared lateral derecha', 'latd'], ['Pared lateral izquierda', 'lati'], ['Pared posterior', 'post'], ['Trígono', 'trig'],
+      ['Meato ureteral derecho', 'md'], ['Meato ureteral izquierdo', 'mi'], ['Cuello vesical', 'cuello'], ['Uretra prostática', 'uretra']];
+    return ['Mapa por zonas (número = lesión; · = libre):', ...Z.map(([t, k]) => (t + ' ').padEnd(27, '.') + ' ' + cellOf(les, k))].join('\n');
+  }
+
   const MAPS = {
     mapp: {
+      table: prostTable,
       svg: prostSvg, unit: 'mm', zones: prostZones,
       xLabel: () => isMus() ? 'PRI-MUS' : 'PI-RADS', xOpts: ['', '1', '2', '3', '4', '5'],
       title: () => isMus() ? 'Micro-ecografía de próstata (microUS)' : 'RM de próstata',
@@ -4795,6 +4828,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
       head: les => `${MAPS.mapp.title()}, localización según el mapa de sectores PI-RADS v2.1 (${plural(les.length)}):`,
     },
     mapv: {
+      table: bladTable,
       svg: bladderSvg, unit: 'cm', zones: bladZones,
       xLabel: () => 'Aspecto', xOpts: ['', 'papilar', 'sólido', 'sésil', 'plano o eritematoso (sospecha de CIS)'],
       title: () => 'Mapa vesical',
@@ -4887,7 +4921,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     }
     function txt() {
       const les = filled();
-      copyText[key] = les.length ? c.head(les) + ' ' + les.map(c.line).join(' ') : '';
+      copyText[key] = les.length ? c.head(les) + '\n' + les.map(c.line).join('\n') + '\n\n' + c.table(les) : '';
     }
     // Sin lesiones marcadas, la imagen sale en blanco con líneas para rellenar a mano.
     const blankItems = () => [{ color: null, text: 'Paciente: ____________________   Fecha: _________' }, { color: null, text: ' ' },
@@ -5079,7 +5113,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     if (img && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
       const cv = img();
       const png = cv.then(c => new Promise(r => c.toBlob(r, 'image/png')));
-      const html = cv.then(c => new Blob([`<p>${esc(txt)}</p><p><img src="${c.toDataURL('image/png')}" width="${c.width / 2}" alt="Mapa de lesiones"></p>`], { type: 'text/html' }));
+      const html = cv.then(c => new Blob([`<pre style="font-family:Consolas,'Courier New',monospace;font-size:10pt;white-space:pre-wrap">${esc(txt)}</pre><p><img src="${c.toDataURL('image/png')}" width="${c.width / 2}" alt="Mapa de lesiones"></p>`], { type: 'text/html' }));
       navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([txt], { type: 'text/plain' }), 'text/html': html, 'image/png': png })])
         .then(ok, () => navigator.clipboard.writeText(txt).then(ok, fallback));
       return;
@@ -5201,17 +5235,20 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     if (r.km !== 1 || r.kh !== 1) adj.push(`glucocorticoides a dosis ${gc === 'high' ? 'alta' : 'baja'} (× ${fmt(r.km, 2)} mayor, × ${fmt(r.kh, 2)} cadera)`);
     if (r.off) adj.push(`discordancia lumbar de ${r.off > 0 ? '+' : '−'}${Math.abs(r.off)} punto${Math.abs(r.off) > 1 ? 's' : ''} (× ${fmt(1 + 0.1 * r.off, 1)} mayor)`);
     const minT = [ls, fn].filter(Number.isFinite), opDmo = minT.length && Math.min(...minT) <= -2.5;
-    const treat = r.high || opDmo;
-    const why = [r.high ? 'FRAX por encima del umbral' : '', opDmo ? 'osteoporosis densitométrica (T ≤ −2,5)' : ''].filter(Boolean).join(' y ');
+    // Umbral SEIOMM: cadera ≥ 3 % o fractura principal ≥ 10 % sin DMO (≥ 7,5 % con DMO).
+    const sWhy = [r.hip >= 3 ? 'cadera ≥ 3 %' : '', r.mof >= (dmo ? 7.5 : 10) ? `fractura mayor ≥ ${dmo ? '7,5' : '10'} %` : ''].filter(Boolean), seiomm = sWhy.length > 0;
+    const treat = seiomm || opDmo;
+    const why = [seiomm ? `FRAX sobre el umbral SEIOMM (${sWhy.join(' y ')})` : '', opDmo ? 'osteoporosis densitométrica (T ≤ −2,5)' : ''].filter(Boolean).join(' y ');
     out.innerHTML = metric('Fractura osteoporótica mayor' + (adj.length ? ' ajustada' : ''), p(r.mof), '%') + metric('Fractura de cadera' + (adj.length ? ' ajustada' : ''), p(r.hip), '%', 'sm') +
-      chip(treat ? 'risk' : 'ok', treat ? 'Riesgo alto: ' + why : 'Por debajo del umbral (mayor ≥ 20 % o cadera ≥ 3 %)') +
+      chip(treat ? 'risk' : 'ok', treat ? 'Riesgo alto: ' + why : `Por debajo del umbral SEIOMM (mayor ≥ ${dmo ? '7,5' : '10'} % o cadera ≥ 3 %)`) +
+      `<p class="detail">Umbral NOF/BHOF que usa la NCCN (mayor ≥ 20 % o cadera ≥ 3 %): ${r.high ? 'lo supera' : 'no lo supera'}.</p>` +
       `<p class="detail">${adj.length ? 'Ajustes: ' + adj.join('; ') + '.' : 'Sin ajustes: se muestran los valores de FRAX.'}</p>` +
       `<p class="detail">${treat ? 'Valorar tratamiento antirresortivo (denosumab 60 mg s.c. cada 6 meses, ácido zoledrónico 5 mg i.v. al año o alendronato 70 mg a la semana), revisando antes la función renal, la calcemia y la salud dental.' : 'Medidas generales: ejercicio con carga, calcio y vitamina D, evitar tabaco y alcohol. Repetir la valoración si se prolonga la ADT.'}</p>` +
       `<p class="detail">${dmo ? 'Con DMO, la casilla de osteoporosis secundaria (ADT) no cambia el resultado: FRAX puede infraestimar el riesgo.' : 'Sin DMO: marca «osteoporosis secundaria» en FRAX por la ADT y valora pedir una densitometría.'}</p>`;
     copyText.frax = `FRAX (España, ${dmo ? 'con DMO de cuello femoral' : 'sin densitometría'}): fractura mayor ${p(v('fx-mof'))} %, cadera ${p(v('fx-hip'))} %.` +
       (adj.length ? ` Ajustado por ${adj.join(' y ')}: fractura mayor ${p(r.mof)} %, cadera ${p(r.hip)} %.` : '') +
       (minT.length ? ` T-score: ${Number.isFinite(ls) ? 'columna ' + fmt(ls, 1) : ''}${Number.isFinite(ls) && Number.isFinite(fn) ? ', ' : ''}${Number.isFinite(fn) ? 'cuello femoral ' + fmt(fn, 1) : ''}.` : '') +
-      ` ${treat ? 'Riesgo alto (' + why + '): valorar tratamiento antirresortivo.' : 'Por debajo del umbral de tratamiento (NOF/BHOF).'}`;
+      ` ${treat ? 'Riesgo alto (' + why + '): valorar tratamiento antirresortivo.' : `Por debajo del umbral de tratamiento SEIOMM ${dmo ? 'con' : 'sin'} DMO.`} Umbral NOF/BHOF: ${r.high ? 'lo supera' : 'no lo supera'}.`;
   }
   eva.mm = 40; evaPaint();
 
