@@ -498,6 +498,65 @@ body.searching .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, 0
 .schema .tvl { stroke: var(--muted); stroke-width: 1; }
 .schema .axis { stroke: var(--line); }
 .schema .ttl { font: 600 9.5px var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; }
+/* ===================== EVA visual con caras ===================== */
+.eva-flip { display: grid; perspective: 1400px; }
+.eva-face { grid-area: 1 / 1; display: grid; gap: 10px; align-content: center; padding: 14px 12px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.eva-back { transform: rotateY(180deg); }
+.eva-flip.turned .eva-front { transform: rotateY(-180deg); }
+.eva-flip.turned .eva-back { transform: rotateY(0); }
+@media (prefers-reduced-motion: reduce) { .eva-face { transition: none; } }
+.eva-faces { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; }
+.eva-f { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 4px 1px; border: 2px solid transparent; border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.eva-f svg { width: 100%; max-width: 54px; aspect-ratio: 1; transition: transform 0.15s; }
+.eva-f span { max-width: 100%; overflow-wrap: anywhere; min-height: 2.3em; font-size: 0.64rem; line-height: 1.15; color: var(--muted); text-align: center; }
+.eva-f:hover svg { transform: scale(1.08); }
+.eva-f.on { border-color: var(--k); background: var(--ks); }
+.eva-f.on span { color: var(--ink); font-weight: 600; }
+.eva-f:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; }
+.eva-bar input { display: block; width: 100%; height: 34px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.eva-bar input::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, hsl(130 60% 52%), hsl(65 80% 52%), hsl(30 90% 56%), hsl(0 72% 54%)); }
+.eva-bar input::-moz-range-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, hsl(130 60% 52%), hsl(65 80% 52%), hsl(30 90% 56%), hsl(0 72% 54%)); }
+.eva-bar input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -7px; border: 3px solid #121926; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.eva-bar input::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid #121926; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.eva-bar input.unset::-webkit-slider-thumb { opacity: 0; }
+.eva-bar input.unset::-moz-range-thumb { opacity: 0; }
+.eva-bar input:focus-visible { outline: 2px solid var(--k); outline-offset: 4px; border-radius: 8px; }
+.eva-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 0.78rem; color: var(--muted); }
+.eva-ruler svg, .eva-ov-back svg { display: block; width: 100%; }
+.eva-ruler line, .eva-ov-back line { stroke: var(--ink); stroke-width: 1; }
+.eva-ruler text, .eva-ov-back text { fill: var(--muted); font: 500 9px var(--f-mono); text-anchor: middle; }
+.eva-grad-r { fill: var(--sunken); stroke: var(--line); }
+.eva-ruler .eva-mk, .eva-ov-back .eva-mk { fill: var(--k); stroke: var(--k); }
+.eva-read { margin: 0; text-align: center; font: 400 1.25rem var(--f-mono); color: var(--muted); }
+.eva-read b { font-weight: 600; color: var(--ink); }
+.eva-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.eva-res svg { display: block; width: 64px; height: 64px; }
+.eva-faces:not(.big) .eva-f span { display: none; }
+@media (max-width: 599px) { .eva-faces:not(.big) { gap: 1px; } }
+
+/* Pantalla completa para el paciente */
+.eva-ov { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; overflow: auto; background: var(--bg); }
+.eva-ov[hidden] { display: none; }
+body.ov-open { overflow: hidden; }
+.eva-ov-in { display: grid; gap: 18px; width: min(1100px, 100%); }
+.eva-ov-q { margin: 0; text-align: center; font: 600 clamp(1.6rem, 4vw, 2.6rem) var(--f-cond); color: var(--ink); }
+.eva-ov-s { margin: 0; text-align: center; font-size: 1.05rem; color: var(--muted); }
+.eva-faces.big { gap: 6px; }
+.eva-faces.big .eva-f svg { max-width: 96px; }
+.eva-faces.big .eva-f span { font-size: clamp(0.7rem, 1.4vw, 0.98rem); }
+@media (max-width: 700px) { .eva-faces.big { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 10px; } }
+.eva-bar.big input { height: 52px; }
+.eva-bar.big input::-webkit-slider-runnable-track { height: 22px; border-radius: 11px; }
+.eva-bar.big input::-moz-range-track { height: 22px; border-radius: 11px; }
+.eva-bar.big input::-webkit-slider-thumb { width: 42px; height: 42px; margin-top: -10px; }
+.eva-bar.big input::-moz-range-thumb { width: 34px; height: 34px; }
+.eva-ov .eva-ends { font-size: 0.95rem; }
+.eva-ov-back { display: grid; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.eva-ov-num { margin: 0; text-align: center; font: 600 3rem var(--f-mono); color: var(--ink); }
+.eva-ov-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.eva-ov .btn { padding: 10px 22px; font-size: 1rem; }
+.eva-ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.eva-ok:hover { filter: brightness(1.08); color: var(--accent-ink); }
 </style>
 </head>
 <body>
@@ -1204,6 +1263,76 @@ body.searching .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, 0
       <div class="ref">Potenziani-14-CI-IO-QoL-2000, cuestionario recogido por la Asociación Española de Urología. Catorce ítems de 0 a 2, total 0–28: 0–14 repercusión ligera a moderada; 15–28 repercusión intensa.</div>
     </article>
 
+    <!-- ============ EVA VISUAL CON CARAS ============ -->
+    <article class="card" id="c-eva" data-tab="suelo comorbilidad" data-keys="eva escala visual analogica evn numerica caras regleta paciente dibujos caritas intensidad dolor girar">
+      <div class="card-h">
+        <div><span class="kind">Escala</span><h2>EVA visual con caras: la puntúa el propio paciente</h2></div>
+        <button class="btn copy" type="button" data-copy="eva">Copiar</button>
+      </div>
+      <div class="card-b">
+        <div class="inputs">
+          <p class="hint">Enseña al paciente la cara sin números: que toque la cara que mejor describe su dolor o que deslice el cursor. Luego gira la regleta para leer el valor, como en la regla de EVA de plástico.</p>
+          <div class="eva-flip" id="eva-flip">
+            <div class="eva-face eva-front">
+              <div class="eva-faces" id="eva-faces" role="radiogroup" aria-label="Elige la cara que mejor describe tu dolor"></div>
+              <div class="eva-bar"><input type="range" id="eva-r" min="0" max="100" step="1" aria-label="Desliza hasta donde llega tu dolor"></div>
+              <div class="eva-ends"><span>Nada de dolor</span><span>El peor dolor imaginable</span></div>
+            </div>
+            <div class="eva-face eva-back" aria-hidden="true">
+              <div class="eva-ruler" id="eva-ruler"></div>
+              <p class="eva-read" id="eva-read"></p>
+            </div>
+          </div>
+          <div class="eva-actions">
+            <button class="btn" type="button" id="eva-turn">Girar la regleta ↻</button>
+            <button class="btn" type="button" id="eva-full">Pantalla del paciente ⤢</button>
+          </div>
+          <label class="field"><span>Momento que puntúa</span>
+            <select id="eva-when">
+              <option>ahora</option><option>en reposo</option><option>con el movimiento</option><option>peor dolor en las últimas 24 h</option><option>dolor medio en la última semana</option>
+            </select></label>
+        </div>
+        <div class="result" aria-live="polite" id="eva-out"></div>
+      </div>
+      <div class="ref">Escala visual analógica de 100 mm (Huskisson 1974) con caras de apoyo para quien entiende mal los números: personas mayores o con barrera idiomática. Las caras son una ilustración propia de esta app, no las escalas validadas Wong-Baker FACES ni FPS-R, que tienen licencia propia. Equivalencia aproximada: EVN = EVA en mm / 10. Categorías habituales: 0 sin dolor, 1–3 leve, 4–6 moderado, 7–10 intenso. Diferencia mínima clínicamente importante: unos 13–20 mm o un 30 % del valor basal.</div>
+    </article>
+
+    <!-- ============ FRAX ============ -->
+    <article class="card" id="c-frax" data-tab="onco comorbilidad" data-keys="frax riesgo de fractura osteoporosis densitometria dxa dmo deprivacion androgenica adt hormonoterapia agonista lhrh hueso cadera fractura mayor corticoides prednisona abiraterona denosumab zoledronico alendronato">
+      <div class="card-h">
+        <div><span class="kind">Fórmula · sobre FRAX</span><h2>FRAX: riesgo de fractura a 10 años (deprivación androgénica)</h2></div>
+        <button class="btn copy" type="button" data-copy="frax">Copiar</button>
+      </div>
+      <div class="card-b">
+        <div class="inputs">
+          <p class="hint">FRAX es un algoritmo cerrado: se calcula en su <a href="https://frax.shef.ac.uk/FRAX/tool.aspx?lang=sp" target="_blank" rel="noopener">web oficial</a> (modelo de España). Ten a mano edad, sexo, peso, talla, fractura previa por fragilidad, padre o madre con fractura de cadera, tabaco actual, glucocorticoides, artritis reumatoide, osteoporosis secundaria, alcohol ≥ 3 unidades/día y, si la hay, la DMO del cuello femoral. Copia aquí sus dos resultados.</p>
+          <div class="row">
+            <label class="field"><span>Fractura osteoporótica mayor (FRAX)</span><span class="unit"><input id="fx-mof" inputmode="decimal" autocomplete="off" value="9,5"><i>%</i></span></label>
+            <label class="field"><span>Fractura de cadera (FRAX)</span><span class="unit"><input id="fx-hip" inputmode="decimal" autocomplete="off" value="3,2"><i>%</i></span></label>
+          </div>
+          <label class="field"><span>¿Se introdujo la DMO del cuello femoral?</span><select id="fx-dmo">
+            <option value="si">Sí, con densitometría</option>
+            <option value="no">No, FRAX sin densitometría</option>
+          </select></label>
+          <label class="field"><span>Glucocorticoides (equivalente de prednisona)</span><select id="fx-gc">
+            <option value="no">Sin glucocorticoides (no se ajusta)</option>
+            <option value="low">Dosis baja: &lt; 2,5 mg/día</option>
+            <option value="med">Dosis media: 2,5–7,5 mg/día, p. ej. abiraterona con prednisona 5 mg/día (sin ajuste)</option>
+            <option value="high" selected>Dosis alta: ≥ 7,5 mg/día, p. ej. abiraterona con prednisona 5 mg cada 12 h</option>
+          </select></label>
+          <div class="sub">
+            <p class="sub-h">T-score de la densitometría <span>(opcional)</span></p>
+            <div class="row">
+              <label class="field"><span>T-score columna lumbar</span><input id="fx-ls" inputmode="decimal" autocomplete="off" placeholder="opcional"></label>
+              <label class="field"><span>T-score cuello femoral</span><input id="fx-fn" inputmode="decimal" autocomplete="off" placeholder="opcional"></label>
+            </div>
+          </div>
+        </div>
+        <div class="result" aria-live="polite" id="frax-out"></div>
+      </div>
+      <div class="ref"><b>Deprivación androgénica</b>: el hipogonadismo cuenta como «osteoporosis secundaria» en FRAX, pero esa casilla solo modifica el resultado cuando no se introduce la DMO; con densitometría FRAX puede infraestimar la pérdida ósea de la ADT. Las guías de la EAU recomiendan valorar el riesgo de fractura (FRAX y densitometría) al iniciar una ADT de larga duración, y ejercicio, calcio y vitamina D en todos. <b>Glucocorticoides</b> (Kanis JA et al., Osteoporos Int 2011;22:809-16): la casilla de corticoides de FRAX supone una dosis media; con dosis baja se multiplica la fractura mayor por 0,80 y la de cadera por 0,65, y con dosis alta por 1,15 y 1,20. <b>Columna lumbar</b> (Leslie WD et al., Osteoporos Int 2011;22:839-47): la fractura mayor sube o baja un 10 % por cada punto entero en que el T-score lumbar sea menor o mayor que el del cuello femoral. <b>Umbrales</b>: se muestran los de la NOF/BHOF que usa la NCCN en la ADT (fractura mayor ≥ 20 % o cadera ≥ 3 %); en España la SEIOMM propone los suyos: consulta la guía vigente. Esta ficha no calcula FRAX, solo ajusta e interpreta su resultado.</div>
+    </article>
+
     <!-- ============ CHARLSON ============ -->
     <article class="card" id="c-cci" data-tab="comorbilidad" data-keys="charlson comorbilidad cci supervivencia esperanza de vida fragilidad edad">
       <div class="card-h">
@@ -1581,11 +1710,26 @@ body.searching .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, 0
 
     <p class="empty" id="empty" hidden>No hay calculadoras que coincidan con la búsqueda.</p>
   </main>
+<div class="eva-ov" id="eva-ov" hidden role="dialog" aria-modal="true" aria-label="Escala del dolor para el paciente">
+  <div class="eva-ov-in">
+    <p class="eva-ov-q">¿Cuánto le duele?</p>
+    <p class="eva-ov-s">Toque la cara que mejor describe su dolor, o deslice el cursor.</p>
+    <div class="eva-faces big" id="eva-ov-faces" role="radiogroup" aria-label="Caras del dolor"></div>
+    <div class="eva-bar big"><input type="range" id="eva-ov-r" min="0" max="100" step="1" aria-label="Deslice hasta donde llega su dolor"></div>
+    <div class="eva-ends"><span>Nada de dolor</span><span>El peor dolor imaginable</span></div>
+    <div class="eva-ov-back" id="eva-ov-back" hidden></div>
+    <div class="eva-ov-act">
+      <button class="btn" type="button" id="eva-ov-turn">Girar para el profesional ↻</button>
+      <button class="btn eva-ok" type="button" id="eva-ov-close">Hecho</button>
+    </div>
+  </div>
+</div>
+
 
   <footer class="page">
     <span><strong>Herramienta de apoyo a la decisión.</strong> No sustituye el juicio clínico. Comprueba siempre los datos introducidos.</span>
     <span>Próximamente: CUETO, Martini (extensión extraprostática) y PBCG cuando sus coeficientes estén verificados; mientras tanto, enlaces oficiales al final de cada pestaña.</span>
-    <span>Versión 1.2 · noviembre 2026</span>
+    <span>Versión 1.3 · noviembre 2026</span>
     <span>© 2026 Javier Casas Nebra. Software libre con licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a> o posterior (texto completo en el archivo LICENSE del repositorio): se puede usar, copiar, estudiar y modificar; quien lo distribuya, o publique una versión modificada en una web o servidor para que la usen otras personas, debe ofrecer su código fuente con esta misma licencia y conservar la autoría. Se ofrece sin ninguna garantía.</span>
     <span>La licencia cubre el código de la aplicación. Los cuestionarios, escalas y nomogramas pertenecen a sus autores, se citan en cada ficha y conservan sus propias condiciones de uso.</span>
     <span>Proyecto personal e independiente: no es un producto sanitario con marcado CE ni un producto oficial del Servizo Galego de Saúde (SERGAS) ni de ningún centro sanitario. No introduzcas datos que identifiquen al paciente.</span>
@@ -1597,6 +1741,17 @@ body.searching .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, 0
 const UC = {};
 
 // Acepta coma o punto decimal. Devuelve NaN si vacío o no numérico.
+// Ajustes del resultado de FRAX: dosis de glucocorticoides (Kanis 2011) y discordancia lumbar (Leslie 2011).
+UC.FRAX_GC = { no: [1, 1], low: [0.8, 0.65], med: [1, 1], high: [1.15, 1.2] };
+UC.fraxAdj = function ({ mof, hip, gc, ls, fn }) {
+  const fin = Number.isFinite;
+  if (!fin(mof) || !fin(hip) || mof < 0 || hip < 0 || mof > 100 || hip > 100) return null;
+  const [km, kh] = UC.FRAX_GC[gc] || [1, 1];
+  let m = mof * km, off = null;
+  if (fin(ls) && fin(fn)) { off = Math.round(fn - ls); m *= 1 + 0.1 * off; }
+  m = Math.min(m, 100); const h = Math.min(hip * kh, 100);
+  return { mof: m, hip: h, km, kh, off, high: m >= 20 || h >= 3 };
+};
 UC.num = function (s) {
   if (s === null || s === undefined) return NaN;
   const t = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/−/g, '-');
@@ -4870,9 +5025,9 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
 
   const ORDER = ['c-rpcrc', 'c-vol', 'c-mapp', 'c-riesgo', 'c-psadt', 'c-brig', 'c-capras', 'c-bcr', 'c-lk-prostata', 'c-ctcae', 'c-inter',
     'c-lk-vejiga', 'c-mapv', 'c-nmibc', 'c-eortc', 'c-bcgu', 'c-renalns', 'c-padua', 'c-leib', 'c-imdc',
-    'c-ipss', 'c-oabq', 'c-iciq', 'c-bpic', 'c-uds', 'c-noct', 'c-shim', 'c-ehs', 'c-iief', 'c-ft', 'c-popq', 'c-pot', 'c-nantes', 'c-lk-suelo',
+    'c-ipss', 'c-oabq', 'c-iciq', 'c-bpic', 'c-uds', 'c-noct', 'c-shim', 'c-ehs', 'c-iief', 'c-ft', 'c-popq', 'c-pot', 'c-nantes', 'c-eva', 'c-lk-suelo',
     'c-fu-prostata', 'c-fu-nmibc', 'c-fu-mibc', 'c-fu-utuc', 'c-fu-rinon', 'c-fu-testiculo', 'c-fu-pene', 'c-fu-uretra',
-    'c-ps', 'c-g8', 'c-cci', 'c-renal', 'c-sc', 'c-conv'];
+    'c-ps', 'c-g8', 'c-cci', 'c-frax', 'c-renal', 'c-sc', 'c-conv'];
   ORDER.forEach(id => { const el = $('#' + id); if (el) $('#main').insertBefore(el, $('#empty')); });
   let tab = 'prostata';
   try { const s = localStorage.getItem('uc-tab'); if (s && $(`.tab[data-tab="${s}"]`)) tab = s; } catch (e) {}
@@ -4973,8 +5128,97 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
   $('#ipq-4').checked = true;
   [2, 3, 2, 2, 3, 0, 1, 1].forEach((x, i) => { $('#g8-' + i).value = String(x); });
 
-  const all = () => { updBcgu(); updLeib(); updRpcrc(); updRiesgo(); updVol(); updPsaDT(); updRenal(); updSc(); updIpss(); updG8(); updConv(); updUds(); updNoct(); updPopq(); updShim(); updEhs(); updBpic(); updCci(); updCapraS(); updBcr(); updImdc(); updFt(); updIciq(); updRenalNs(); updPadua(); updNmibc(); updEortc(); updIief(); updOabq(); updPot(); updBrig(); updPs(); };
+  /* ---------- EVA visual con caras (la misma ficha que AnestConsulta) ---------- */
+  const painCat = t => t === 0 ? ['ok', 'Sin dolor'] : t <= 3 ? ['ok', 'Dolor leve'] : t <= 6 ? ['warn', 'Dolor moderado'] : ['risk', 'Dolor intenso'];
+  const EVA_L = ['Nada', '', 'Un poco', '', 'Moderado', '', 'Bastante', '', 'Mucho', '', 'El peor imaginable'];
+  // Cara dibujada para esta app (no reproduce escalas con licencia): color de verde a rojo, cejas, ojos, boca y lágrimas según la intensidad.
+  function faceSvg(n) {
+    const h = Math.round(130 - 13 * n), fill = `hsl(${h} 72% 72%)`, ink = `hsl(${h} 55% 22%)`;
+    const c = 14 - 2.8 * n;
+    let eyes, brows = '', mouth, tears = '';
+    if (n >= 8) eyes = `<path d="M27 37l10 5-10 5M73 37l-10 5 10 5" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    else { const ry = n >= 6 ? 3.6 : 5.4; eyes = `<ellipse cx="36" cy="42" rx="4.6" ry="${ry}" fill="${ink}"/><ellipse cx="64" cy="42" rx="4.6" ry="${ry}" fill="${ink}"/>`; }
+    if (n >= 3) { const k = (n - 2) * 1.5; brows = `<path d="M24 ${31 + k / 3}L43 ${29 - k}M76 ${31 + k / 3}L57 ${29 - k}" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>`; }
+    if (n >= 9) mouth = `<path d="M33 77Q50 54 67 77Q50 71 33 77Z" fill="${ink}"/>`;
+    else mouth = `<path d="M30 ${(68 - c * 0.3).toFixed(1)}Q50 ${(68 + c * 1.4).toFixed(1)} 70 ${(68 - c * 0.3).toFixed(1)}" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`;
+    if (n >= 7) tears = `<path d="M30 50q-5 8-1 11q5 1 4-4z" fill="#4dabf7"/><path d="M70 50q5 8 1 11q-5 1-4-4z" fill="#4dabf7"/>`;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="${fill}" stroke="${ink}" stroke-width="2.5"/>${brows}${eyes}${mouth}${tears}</svg>`;
+  }
+  const facesHtml = id => Array.from({ length: 11 }, (_, n) =>
+    `<button type="button" class="eva-f" role="radio" aria-checked="false" data-n="${n}" aria-label="${EVA_L[n] || (n < 5 ? 'Algo de dolor' : 'Dolor importante')}">${faceSvg(n)}<span>${EVA_L[n]}</span></button>`).join('');
+  const rulerSvg = mm => {
+    let t = '';
+    for (let i = 0; i <= 100; i += 2) { const x = 10 + i * 3, L = i % 10 === 0 ? 14 : 7; t += `<line x1="${x}" y1="30" x2="${x}" y2="${30 + L}"/>`; if (i % 10 === 0) t += `<text x="${x}" y="60">${i}</text>`; }
+    const mk = mm === null ? '' : `<path class="eva-mk" d="M${10 + mm * 3} 28l-6-12h12z"/><line class="eva-mk" x1="${10 + mm * 3}" y1="28" x2="${10 + mm * 3}" y2="46" stroke-width="2.5"/>`;
+    return `<svg viewBox="0 0 320 68" aria-hidden="true"><rect x="10" y="22" width="300" height="8" rx="4" class="eva-grad-r"/>${t}${mk}</svg>`;
+  };
+  const eva = { mm: null };
+  function evaPaint() {
+    const mm = eva.mm, near = mm === null ? -1 : Math.round(mm / 10);
+    ['#eva-faces', '#eva-ov-faces'].forEach(s => $$(s + ' .eva-f').forEach(b => { const on = +b.dataset.n === near; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }));
+    ['#eva-r', '#eva-ov-r'].forEach(s => { const r = $(s); r.classList.toggle('unset', mm === null); if (mm !== null && +r.value !== mm) r.value = mm; });
+    $('#eva-ruler').innerHTML = rulerSvg(mm);
+    $('#eva-read').innerHTML = mm === null ? 'Sin marcar' : `<b>${mm} mm</b> · EVN ${fmt(mm / 10, mm % 10 ? 1 : 0)}`;
+    const ob = $('#eva-ov-back');
+    if (!ob.hidden) ob.innerHTML = rulerSvg(mm) + `<p class="eva-ov-num">${mm === null ? '—' : mm + ' mm'}</p>`;
+  }
+  function evaSet(mm) { eva.mm = mm; evaPaint(); updEva(); }
+  function updEva() {
+    const out = $('#eva-out'), mm = eva.mm, when = $('#eva-when').value;
+    if (mm === null) { out.innerHTML = missing('que el paciente toque una cara o deslice el cursor'); copyText.eva = ''; return; }
+    const evn = Math.round(mm / 10), c = painCat(evn);
+    out.innerHTML = `<div class="eva-res">${faceSvg(evn)}</div>` + metric('EVA', mm, 'mm') + metric('Equivale a EVN', evn, '/ 10', 'sm') + chip(c[0], c[1]) +
+      `<p class="detail">Momento: ${esc(when)}.</p>`;
+    copyText.eva = `EVA con apoyo de caras (${when}): ${mm} mm, equivale a EVN ${evn}/10 (${c[1].toLowerCase()}).`;
+  };
+  function buildEva() {
+    $('#eva-faces').innerHTML = facesHtml(); $('#eva-ov-faces').innerHTML = facesHtml();
+    ['#eva-faces', '#eva-ov-faces'].forEach(s => $(s).addEventListener('click', e => { const b = e.target.closest('.eva-f'); if (b) evaSet(+b.dataset.n * 10); }));
+    ['#eva-r', '#eva-ov-r'].forEach(s => $(s).addEventListener('input', e => { eva.mm = +e.target.value; evaPaint(); updEva(); }));
+    $('#eva-turn').addEventListener('click', () => {
+      const f = $('#eva-flip'), t = !f.classList.contains('turned');
+      f.classList.toggle('turned', t);
+      f.querySelector('.eva-front').setAttribute('aria-hidden', String(t)); f.querySelector('.eva-back').setAttribute('aria-hidden', String(!t));
+    });
+    const ov = $('#eva-ov');
+    const close = () => { ov.hidden = true; document.body.classList.remove('ov-open'); $('#eva-full').focus(); };
+    $('#eva-full').addEventListener('click', () => {
+      $('#eva-ov-back').hidden = true; ov.classList.remove('turned'); ov.hidden = false; document.body.classList.add('ov-open'); evaPaint();
+      const first = $('#eva-ov-faces .eva-f.on') || $('#eva-ov-faces .eva-f'); first.focus();
+    });
+    $('#eva-ov-turn').addEventListener('click', () => { const b = $('#eva-ov-back'); b.hidden = !b.hidden; ov.classList.toggle('turned', !b.hidden); evaPaint(); });
+    $('#eva-ov-close').addEventListener('click', close);
+    ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  }
+  buildEva();
+  /* ---------- FRAX ---------- */
+  function updFrax() {
+    const gc = $('#fx-gc').value, ls = v('fx-ls'), fn = v('fx-fn'), dmo = $('#fx-dmo').value === 'si';
+    const r = UC.fraxAdj({ mof: v('fx-mof'), hip: v('fx-hip'), gc, ls, fn }), out = $('#frax-out');
+    if (!r) { out.innerHTML = missing('los dos resultados de FRAX (0–100 %)'); copyText.frax = ''; return; }
+    const p = n => fmt(n, n < 10 ? 1 : 0);
+    const adj = [];
+    if (r.km !== 1 || r.kh !== 1) adj.push(`glucocorticoides a dosis ${gc === 'high' ? 'alta' : 'baja'} (× ${fmt(r.km, 2)} mayor, × ${fmt(r.kh, 2)} cadera)`);
+    if (r.off) adj.push(`discordancia lumbar de ${r.off > 0 ? '+' : '−'}${Math.abs(r.off)} punto${Math.abs(r.off) > 1 ? 's' : ''} (× ${fmt(1 + 0.1 * r.off, 1)} mayor)`);
+    const minT = [ls, fn].filter(Number.isFinite), opDmo = minT.length && Math.min(...minT) <= -2.5;
+    const treat = r.high || opDmo;
+    const why = [r.high ? 'FRAX por encima del umbral' : '', opDmo ? 'osteoporosis densitométrica (T ≤ −2,5)' : ''].filter(Boolean).join(' y ');
+    out.innerHTML = metric('Fractura osteoporótica mayor' + (adj.length ? ' ajustada' : ''), p(r.mof), '%') + metric('Fractura de cadera' + (adj.length ? ' ajustada' : ''), p(r.hip), '%', 'sm') +
+      chip(treat ? 'risk' : 'ok', treat ? 'Riesgo alto: ' + why : 'Por debajo del umbral (mayor ≥ 20 % o cadera ≥ 3 %)') +
+      `<p class="detail">${adj.length ? 'Ajustes: ' + adj.join('; ') + '.' : 'Sin ajustes: se muestran los valores de FRAX.'}</p>` +
+      `<p class="detail">${treat ? 'Valorar tratamiento antirresortivo (denosumab 60 mg s.c. cada 6 meses, ácido zoledrónico 5 mg i.v. al año o alendronato 70 mg a la semana), revisando antes la función renal, la calcemia y la salud dental.' : 'Medidas generales: ejercicio con carga, calcio y vitamina D, evitar tabaco y alcohol. Repetir la valoración si se prolonga la ADT.'}</p>` +
+      `<p class="detail">${dmo ? 'Con DMO, la casilla de osteoporosis secundaria (ADT) no cambia el resultado: FRAX puede infraestimar el riesgo.' : 'Sin DMO: marca «osteoporosis secundaria» en FRAX por la ADT y valora pedir una densitometría.'}</p>`;
+    copyText.frax = `FRAX (España, ${dmo ? 'con DMO de cuello femoral' : 'sin densitometría'}): fractura mayor ${p(v('fx-mof'))} %, cadera ${p(v('fx-hip'))} %.` +
+      (adj.length ? ` Ajustado por ${adj.join(' y ')}: fractura mayor ${p(r.mof)} %, cadera ${p(r.hip)} %.` : '') +
+      (minT.length ? ` T-score: ${Number.isFinite(ls) ? 'columna ' + fmt(ls, 1) : ''}${Number.isFinite(ls) && Number.isFinite(fn) ? ', ' : ''}${Number.isFinite(fn) ? 'cuello femoral ' + fmt(fn, 1) : ''}.` : '') +
+      ` ${treat ? 'Riesgo alto (' + why + '): valorar tratamiento antirresortivo.' : 'Por debajo del umbral de tratamiento (NOF/BHOF).'}`;
+  }
+  eva.mm = 40; evaPaint();
+
+  const all = () => { updBcgu(); updLeib(); updRpcrc(); updRiesgo(); updVol(); updPsaDT(); updRenal(); updSc(); updIpss(); updG8(); updConv(); updUds(); updNoct(); updPopq(); updShim(); updEhs(); updBpic(); updCci(); updCapraS(); updBcr(); updImdc(); updFt(); updIciq(); updRenalNs(); updPadua(); updNmibc(); updEortc(); updIief(); updOabq(); updPot(); updBrig(); updPs(); updEva(); updFrax(); };
   [['c-bcgu', updBcgu], ['c-leib', updLeib], ['c-rpcrc', updRpcrc], ['c-capras', updCapraS], ['c-bcr', updBcr], ['c-imdc', updImdc], ['c-ft', updFt], ['c-iciq', updIciq], ['c-renalns', updRenalNs], ['c-padua', updPadua], ['c-nmibc', updNmibc], ['c-eortc', updEortc], ['c-iief', updIief], ['c-oabq', updOabq], ['c-pot', updPot], ['c-brig', updBrig]].forEach(([id, fn]) => { $('#' + id).addEventListener('input', fn); $('#' + id).addEventListener('change', fn); });
+  $('#c-frax').addEventListener('input', updFrax); $('#c-frax').addEventListener('change', updFrax);
+  $('#eva-when').addEventListener('change', updEva);
   $('#c-uds').addEventListener('input', updUds);
   $('#c-noct').addEventListener('input', updNoct);
   $('#c-popq').addEventListener('input', updPopq); $('#c-popq').addEventListener('change', updPopq);
@@ -5006,6 +5250,7 @@ const CTCAE_TAGS = [['A', 'ARTA y ADT'], ['I', 'Inmunoterapia'], ['Q', 'Quimiote
     $('#r-o50-x').checked = true;
     $('#ps-ecog').value = ''; $('#ps-kps').value = '';
     $$('#c-capras input[type=checkbox], #imdc-checks input, #iciq-qs input, #c-nmibc input[type=checkbox], #rs-h, #iief-qs input, #oabq-qs input, #pot-qs input').forEach(i => { i.checked = false; });
+    eva.mm = null; evaPaint(); $('#fx-gc').value = 'no'; $('#fx-dmo').value = 'si';
     lastCaAuto = null;
     $('#notice').hidden = true;
     all();
